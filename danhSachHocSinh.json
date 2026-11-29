@@ -1,0 +1,1454 @@
+{
+  "10A01": [
+    {
+      "stt": "1",
+      "lop": "10A01",
+      "name": "Lý Gia An"
+    },
+    {
+      "stt": "2",
+      "lop": "10A01",
+      "name": "Nguyễn Ngọc Trâm Anh"
+    },
+    {
+      "stt": "3",
+      "lop": "10A01",
+      "name": "Lê Trần Hoàng Anh"
+    },
+    {
+      "stt": "4",
+      "lop": "10A01",
+      "name": "Lê Tuấn Anh"
+    },
+    {
+      "stt": "5",
+      "lop": "10A01",
+      "name": "Nguyễn Bùi Gia Bảo"
+    },
+    {
+      "stt": "6",
+      "lop": "10A01",
+      "name": "Nguyễn Hoàng Bảo"
+    },
+    {
+      "stt": "7",
+      "lop": "10A01",
+      "name": "Vũ Thanh Bình"
+    },
+    {
+      "stt": "8",
+      "lop": "10A01",
+      "name": "Phạm Ngọc Thiên Di"
+    },
+    {
+      "stt": "9",
+      "lop": "10A01",
+      "name": "Trần Ngọc Ánh Dương"
+    },
+    {
+      "stt": "10",
+      "lop": "10A01",
+      "name": "Lê Hải Đăng"
+    },
+    {
+      "stt": "11",
+      "lop": "10A01",
+      "name": "Huỳnh Đại Vũ Hải"
+    },
+    {
+      "stt": "12",
+      "lop": "10A01",
+      "name": "Hồ Nguyễn Gia Hân"
+    },
+    {
+      "stt": "13",
+      "lop": "10A01",
+      "name": "Dương Gia Huy"
+    },
+    {
+      "stt": "14",
+      "lop": "10A01",
+      "name": "Lê Minh Huy"
+    },
+    {
+      "stt": "15",
+      "lop": "10A01",
+      "name": "Lê Minh Hưng"
+    },
+    {
+      "stt": "16",
+      "lop": "10A01",
+      "name": "Trương Nguyên Khang"
+    },
+    {
+      "stt": "17",
+      "lop": "10A01",
+      "name": "Nguyễn Trung Khang"
+    },
+    {
+      "stt": "18",
+      "lop": "10A01",
+      "name": "Phạm Ngọc Khánh"
+    },
+    {
+      "stt": "19",
+      "lop": "10A01",
+      "name": "Nguyễn Thanh Lâm"
+    },
+    {
+      "stt": "20",
+      "lop": "10A01",
+      "name": "Nguyễn Hồng Khánh Linh"
+    },
+    {
+      "stt": "21",
+      "lop": "10A01",
+      "name": "Trần Khánh Linh"
+    },
+    {
+      "stt": "22",
+      "lop": "10A01",
+      "name": "Phạm Thị Mai Linh"
+    },
+    {
+      "stt": "23",
+      "lop": "10A01",
+      "name": "Nguyễn Hoàng Long"
+    },
+    {
+      "stt": "24",
+      "lop": "10A01",
+      "name": "Lê Vũ Hoàng Minh"
+    },
+    {
+      "stt": "25",
+      "lop": "10A01",
+      "name": "Nguyễn Trần Hải My"
+    },
+    {
+      "stt": "26",
+      "lop": "10A01",
+      "name": "Đoàn Trịnh Thảo My"
+    },
+    {
+      "stt": "27",
+      "lop": "10A01",
+      "name": "Đặng Thục Nghi"
+    },
+    {
+      "stt": "28",
+      "lop": "10A01",
+      "name": "Nguyễn Đoàn Khánh Ngọc"
+    },
+    {
+      "stt": "29",
+      "lop": "10A01",
+      "name": "Nguyễn Hoàng Yến Nhi"
+    },
+    {
+      "stt": "30",
+      "lop": "10A01",
+      "name": "Nguyễn Huỳnh Kiều Nhi"
+    },
+    {
+      "stt": "31",
+      "lop": "10A01",
+      "name": "Trần Nguyễn Thảo Nhi"
+    },
+    {
+      "stt": "32",
+      "lop": "10A01",
+      "name": "Lê Bảo Nhiên"
+    },
+    {
+      "stt": "33",
+      "lop": "10A01",
+      "name": "Lê Bảo Như"
+    },
+    {
+      "stt": "34",
+      "lop": "10A01",
+      "name": "Nguyễn Đào Tấn Phát"
+    },
+    {
+      "stt": "35",
+      "lop": "10A01",
+      "name": "Trần Mạnh Phát"
+    },
+    {
+      "stt": "36",
+      "lop": "10A01",
+      "name": "Nguyễn Gia Phú"
+    },
+    {
+      "stt": "37",
+      "lop": "10A01",
+      "name": "Nguyễn Hoàng Thiên Phước"
+    },
+    {
+      "stt": "38",
+      "lop": "10A01",
+      "name": "Phan Hà Phương"
+    },
+    {
+      "stt": "39",
+      "lop": "10A01",
+      "name": "Nguyễn Huỳnh Khánh Phương"
+    },
+    {
+      "stt": "40",
+      "lop": "10A01",
+      "name": "Cao Minh Quân"
+    },
+    {
+      "stt": "41",
+      "lop": "10A01",
+      "name": "Phạm Nguyễn Ngọc Quỳnh"
+    },
+    {
+      "stt": "42",
+      "lop": "10A01",
+      "name": "Nguyễn Minh Thành"
+    },
+    {
+      "stt": "43",
+      "lop": "10A01",
+      "name": "Trương Hoàng Anh Thư"
+    },
+    {
+      "stt": "44",
+      "lop": "10A01",
+      "name": "Nguyễn Trần Ngọc Thy"
+    },
+    {
+      "stt": "45",
+      "lop": "10A01",
+      "name": "Nguyễn Hoàng Quang Tiến"
+    },
+    {
+      "stt": "46",
+      "lop": "10A01",
+      "name": "Đinh Quốc Toàn"
+    },
+    {
+      "stt": "47",
+      "lop": "10A01",
+      "name": "Phạm Huyền Trang"
+    },
+    {
+      "stt": "48",
+      "lop": "10A01",
+      "name": "Đặng Lê Thiên Trang"
+    },
+    {
+      "stt": "49",
+      "lop": "10A01",
+      "name": "Lê Hà Ngân Trúc"
+    },
+    {
+      "stt": "50",
+      "lop": "10A01",
+      "name": "Nguyễn Ngọc Tường Vy"
+    }
+  ],
+  "10A17": [
+    {
+      "stt": "1",
+      "lop": "10A17",
+      "name": "Đặng Nguyễn Dân An"
+    },
+    {
+      "stt": "2",
+      "lop": "10A17",
+      "name": "Phan Hoàng Ngọc Anh"
+    },
+    {
+      "stt": "3",
+      "lop": "10A17",
+      "name": "Nguyễn Minh Anh"
+    },
+    {
+      "stt": "4",
+      "lop": "10A17",
+      "name": "Tô Thảo Anh"
+    },
+    {
+      "stt": "5",
+      "lop": "10A17",
+      "name": "Nguyễn Thiên Anh"
+    },
+    {
+      "stt": "6",
+      "lop": "10A17",
+      "name": "Lâm Nguyễn Kim Bảo"
+    },
+    {
+      "stt": "7",
+      "lop": "10A17",
+      "name": "Hồ Linh Đan"
+    },
+    {
+      "stt": "8",
+      "lop": "10A17",
+      "name": "Đỗ Thành Đạt"
+    },
+    {
+      "stt": "9",
+      "lop": "10A17",
+      "name": "Phạm Hải Đăng"
+    },
+    {
+      "stt": "10",
+      "lop": "10A17",
+      "name": "Phùng Hữu Đức"
+    },
+    {
+      "stt": "11",
+      "lop": "10A17",
+      "name": "Cao Lê Việt Hà"
+    },
+    {
+      "stt": "12",
+      "lop": "10A17",
+      "name": "Nguyễn Ngọc Hiểu Hân"
+    },
+    {
+      "stt": "13",
+      "lop": "10A17",
+      "name": "Nguyễn Đức Hưng"
+    },
+    {
+      "stt": "14",
+      "lop": "10A17",
+      "name": "Nguyễn Ngọc Thiên Hương"
+    },
+    {
+      "stt": "15",
+      "lop": "10A17",
+      "name": "Dương Nhật Khang"
+    },
+    {
+      "stt": "16",
+      "lop": "10A17",
+      "name": "Đào Kiều Khanh"
+    },
+    {
+      "stt": "17",
+      "lop": "10A17",
+      "name": "Bùi Ngọc Ngân Khánh"
+    },
+    {
+      "stt": "18",
+      "lop": "10A17",
+      "name": "Trần Khoa"
+    },
+    {
+      "stt": "19",
+      "lop": "10A17",
+      "name": "Mai Hoàng Bảo Linh"
+    },
+    {
+      "stt": "20",
+      "lop": "10A17",
+      "name": "Lê Nguyễn Khánh Linh"
+    },
+    {
+      "stt": "21",
+      "lop": "10A17",
+      "name": "Bùi Nguyễn Kim Linh"
+    },
+    {
+      "stt": "22",
+      "lop": "10A17",
+      "name": "Nguyễn Phan Hà My"
+    },
+    {
+      "stt": "23",
+      "lop": "10A17",
+      "name": "Hoàng Thảo Ngân"
+    },
+    {
+      "stt": "24",
+      "lop": "10A17",
+      "name": "Vũ Thùy Ngân"
+    },
+    {
+      "stt": "25",
+      "lop": "10A17",
+      "name": "Phan Đông Nghi"
+    },
+    {
+      "stt": "26",
+      "lop": "10A17",
+      "name": "Nguyễn Hoàng Phương Nghi"
+    },
+    {
+      "stt": "27",
+      "lop": "10A17",
+      "name": "Nguyễn Lê Bảo Ngọc"
+    },
+    {
+      "stt": "28",
+      "lop": "10A17",
+      "name": "Nguyễn Ngọc Thảo Nguyên"
+    },
+    {
+      "stt": "29",
+      "lop": "10A17",
+      "name": "Nguyễn Đức Phát"
+    },
+    {
+      "stt": "30",
+      "lop": "10A17",
+      "name": "Đỗ Nguyễn Mai Phương"
+    },
+    {
+      "stt": "31",
+      "lop": "10A17",
+      "name": "Huỳnh Nguyễn Nam Phương"
+    },
+    {
+      "stt": "32",
+      "lop": "10A17",
+      "name": "Đào Minh Quân"
+    },
+    {
+      "stt": "33",
+      "lop": "10A17",
+      "name": "Lê Nguyễn Bảo Quyên"
+    },
+    {
+      "stt": "34",
+      "lop": "10A17",
+      "name": "Trần Hoàng Thiện"
+    },
+    {
+      "stt": "35",
+      "lop": "10A17",
+      "name": "Lê Thu Thuỷ"
+    },
+    {
+      "stt": "36",
+      "lop": "10A17",
+      "name": "Nguyễn Ngọc Anh Thư"
+    },
+    {
+      "stt": "37",
+      "lop": "10A17",
+      "name": "Võ Quỳnh Thy"
+    },
+    {
+      "stt": "38",
+      "lop": "10A17",
+      "name": "Nguyễn Phương Trang"
+    },
+    {
+      "stt": "39",
+      "lop": "10A17",
+      "name": "Ngô Lê Thiên Trân"
+    },
+    {
+      "stt": "40",
+      "lop": "10A17",
+      "name": "Dương Ngọc Khánh Trân"
+    },
+    {
+      "stt": "41",
+      "lop": "10A17",
+      "name": "Tô Khả Trí"
+    },
+    {
+      "stt": "42",
+      "lop": "10A17",
+      "name": "Nguyễn Ngọc Như Ý"
+    },
+    {
+      "stt": "43",
+      "lop": "10A17",
+      "name": "Bùi Quỳnh Như"
+    },
+    {
+      "stt": "43",
+      "lop": "10A17",
+      "name": "Đỗ Minh Giang"
+    }
+  ],
+  "10A18": [
+    {
+      "stt": "1",
+      "lop": "10A18",
+      "name": "Nguyễn Ngọc Minh Anh"
+    },
+    {
+      "stt": "2",
+      "lop": "10A18",
+      "name": "Nguyễn Thị Nhật Anh"
+    },
+    {
+      "stt": "3",
+      "lop": "10A18",
+      "name": "Nguyễn Thụy Bảo Ân"
+    },
+    {
+      "stt": "4",
+      "lop": "10A18",
+      "name": "Đặng Việt Bách"
+    },
+    {
+      "stt": "5",
+      "lop": "10A18",
+      "name": "Lê Quý Châu"
+    },
+    {
+      "stt": "6",
+      "lop": "10A18",
+      "name": "Nguyễn Trúc Giang"
+    },
+    {
+      "stt": "7",
+      "lop": "10A18",
+      "name": "Hoàng Khánh Hà"
+    },
+    {
+      "stt": "8",
+      "lop": "10A18",
+      "name": "Vũ Thái Hà"
+    },
+    {
+      "stt": "9",
+      "lop": "10A18",
+      "name": "Vương Việt Hà"
+    },
+    {
+      "stt": "10",
+      "lop": "10A18",
+      "name": "Nguyễn Hồ Diệu Hằng"
+    },
+    {
+      "stt": "11",
+      "lop": "10A18",
+      "name": "Lê Gia Hân"
+    },
+    {
+      "stt": "12",
+      "lop": "10A18",
+      "name": "Dương Ngọc Bảo Hân"
+    },
+    {
+      "stt": "13",
+      "lop": "10A18",
+      "name": "Trần Thị Bảo Hân"
+    },
+    {
+      "stt": "14",
+      "lop": "10A18",
+      "name": "Lê Trung Hiếu"
+    },
+    {
+      "stt": "15",
+      "lop": "10A18",
+      "name": "Lê Quang Huy"
+    },
+    {
+      "stt": "16",
+      "lop": "10A18",
+      "name": "Nguyễn Hoàng Nam Khánh"
+    },
+    {
+      "stt": "17",
+      "lop": "10A18",
+      "name": "Nguyễn Lưu Khánh Linh"
+    },
+    {
+      "stt": "18",
+      "lop": "10A18",
+      "name": "Võ Bích Loan"
+    },
+    {
+      "stt": "19",
+      "lop": "10A18",
+      "name": "Vũ Lê Tuấn Minh"
+    },
+    {
+      "stt": "20",
+      "lop": "10A18",
+      "name": "Nguyễn Bảo Ngân"
+    },
+    {
+      "stt": "21",
+      "lop": "10A18",
+      "name": "Trương Hồng Ngân"
+    },
+    {
+      "stt": "22",
+      "lop": "10A18",
+      "name": "Trương Khả Ngân"
+    },
+    {
+      "stt": "23",
+      "lop": "10A18",
+      "name": "Nguyễn Trần Khánh Ngân"
+    },
+    {
+      "stt": "24",
+      "lop": "10A18",
+      "name": "Nguyễn Thái Phương Nghi"
+    },
+    {
+      "stt": "25",
+      "lop": "10A18",
+      "name": "Trần Bảo Ngọc"
+    },
+    {
+      "stt": "26",
+      "lop": "10A18",
+      "name": "Nguyễn Nguyên Ngọc"
+    },
+    {
+      "stt": "27",
+      "lop": "10A18",
+      "name": "Phan Ngọc Thảo Nguyên"
+    },
+    {
+      "stt": "28",
+      "lop": "10A18",
+      "name": "Nguyễn Hiền Nhi"
+    },
+    {
+      "stt": "29",
+      "lop": "10A18",
+      "name": "Nguyễn Hải Phong"
+    },
+    {
+      "stt": "30",
+      "lop": "10A18",
+      "name": "Trần Đào Diễm Phúc"
+    },
+    {
+      "stt": "31",
+      "lop": "10A18",
+      "name": "Hoàng Nguyễn Hà Phương"
+    },
+    {
+      "stt": "32",
+      "lop": "10A18",
+      "name": "Bùi Nguyễn Thảo Phương"
+    },
+    {
+      "stt": "33",
+      "lop": "10A18",
+      "name": "Phan Thái Thanh Thư"
+    },
+    {
+      "stt": "34",
+      "lop": "10A18",
+      "name": "Lê Thị Thanh Thư"
+    },
+    {
+      "stt": "35",
+      "lop": "10A18",
+      "name": "Nguyễn Vũ Minh Thư"
+    },
+    {
+      "stt": "36",
+      "lop": "10A18",
+      "name": "Đỗ Hoàng Anh Thy"
+    },
+    {
+      "stt": "37",
+      "lop": "10A18",
+      "name": "Võ Hoàng Thiên Trang"
+    },
+    {
+      "stt": "38",
+      "lop": "10A18",
+      "name": "Hoàng Bảo Trân"
+    },
+    {
+      "stt": "39",
+      "lop": "10A18",
+      "name": "Hoàng Gia Bảo Trân"
+    },
+    {
+      "stt": "40",
+      "lop": "10A18",
+      "name": "Trần Mỹ Cát Tường"
+    },
+    {
+      "stt": "41",
+      "lop": "10A18",
+      "name": "Lê Trà Thục Uyên"
+    },
+    {
+      "stt": "42",
+      "lop": "10A18",
+      "name": "Nguyễn Khánh Vân"
+    },
+    {
+      "stt": "43",
+      "lop": "10A18",
+      "name": "Nguyễn Phạm Hải Vân"
+    },
+    {
+      "stt": "44",
+      "lop": "10A18",
+      "name": "Lê Vy"
+    },
+    {
+      "stt": "45",
+      "lop": "10A18",
+      "name": "Nguyễn Hoàng Yến"
+    }
+  ],
+  "12A08": [
+    {
+      "stt": "1",
+      "lop": "12A08",
+      "name": "Đồng Hà Anh"
+    },
+    {
+      "stt": "2",
+      "lop": "12A08",
+      "name": "Trần Hoàng Minh Anh"
+    },
+    {
+      "stt": "3",
+      "lop": "12A08",
+      "name": "Trần Lê Tuấn Anh"
+    },
+    {
+      "stt": "4",
+      "lop": "12A08",
+      "name": "Trần Nam Anh"
+    },
+    {
+      "stt": "5",
+      "lop": "12A08",
+      "name": "Nguyễn Quỳnh Anh"
+    },
+    {
+      "stt": "6",
+      "lop": "12A08",
+      "name": "Nguyễn Đắc Thiên Bảo"
+    },
+    {
+      "stt": "7",
+      "lop": "12A08",
+      "name": "Nguyễn Chí Cường"
+    },
+    {
+      "stt": "8",
+      "lop": "12A08",
+      "name": "Nguyễn Quốc Danh"
+    },
+    {
+      "stt": "9",
+      "lop": "12A08",
+      "name": "Ngô Quang Duy"
+    },
+    {
+      "stt": "10",
+      "lop": "12A08",
+      "name": "Lý Vĩnh Đạt"
+    },
+    {
+      "stt": "11",
+      "lop": "12A08",
+      "name": "Cao Hoàng Bảo Hân"
+    },
+    {
+      "stt": "12",
+      "lop": "12A08",
+      "name": "Trần Thị Mỹ Hân"
+    },
+    {
+      "stt": "13",
+      "lop": "12A08",
+      "name": "Nguyễn Thúy Hiền"
+    },
+    {
+      "stt": "14",
+      "lop": "12A08",
+      "name": "Nguyễn Minh Hiếu"
+    },
+    {
+      "stt": "15",
+      "lop": "12A08",
+      "name": "Nguyễn Thiện Hiếu"
+    },
+    {
+      "stt": "16",
+      "lop": "12A08",
+      "name": "Trần Thái Hòa"
+    },
+    {
+      "stt": "17",
+      "lop": "12A08",
+      "name": "Trần Thị Khánh Huyền"
+    },
+    {
+      "stt": "18",
+      "lop": "12A08",
+      "name": "Nguyễn Ngọc Quỳnh Hương"
+    },
+    {
+      "stt": "19",
+      "lop": "12A08",
+      "name": "Lê Cao Minh Khôi"
+    },
+    {
+      "stt": "20",
+      "lop": "12A08",
+      "name": "Trương Hoàng Khôi"
+    },
+    {
+      "stt": "21",
+      "lop": "12A08",
+      "name": "Lâm Ngọc Lan"
+    },
+    {
+      "stt": "22",
+      "lop": "12A08",
+      "name": "Lữ Cát Gia Lượng"
+    },
+    {
+      "stt": "23",
+      "lop": "12A08",
+      "name": "Nguyễn Minh Mẫn"
+    },
+    {
+      "stt": "24",
+      "lop": "12A08",
+      "name": "Nguyễn Xuân Minh"
+    },
+    {
+      "stt": "25",
+      "lop": "12A08",
+      "name": "Phạm Thị Trà My"
+    },
+    {
+      "stt": "26",
+      "lop": "12A08",
+      "name": "Nguyễn Vũ Hoàng Nam"
+    },
+    {
+      "stt": "27",
+      "lop": "12A08",
+      "name": "Nguyễn Phạm Thu Ngân"
+    },
+    {
+      "stt": "28",
+      "lop": "12A08",
+      "name": "Đỗ Lê Phương Nghi"
+    },
+    {
+      "stt": "29",
+      "lop": "12A08",
+      "name": "Nguyễn Vương Yến Nhi"
+    },
+    {
+      "stt": "30",
+      "lop": "12A08",
+      "name": "Uông Mai Thanh Phong"
+    },
+    {
+      "stt": "31",
+      "lop": "12A08",
+      "name": "Ngụy Gia Phúc"
+    },
+    {
+      "stt": "32",
+      "lop": "12A08",
+      "name": "Đặng Ngọc Ánh Phương"
+    },
+    {
+      "stt": "33",
+      "lop": "12A08",
+      "name": "Chung Nguyễn Hồng Phương"
+    },
+    {
+      "stt": "34",
+      "lop": "12A08",
+      "name": "Dương Xuân Hoàng Quân"
+    },
+    {
+      "stt": "35",
+      "lop": "12A08",
+      "name": "Trương Bùi Giàu Sang"
+    },
+    {
+      "stt": "36",
+      "lop": "12A08",
+      "name": "Nguyễn Thị Thanh Tâm"
+    },
+    {
+      "stt": "37",
+      "lop": "12A08",
+      "name": "Phan Thị Thanh Tâm"
+    },
+    {
+      "stt": "38",
+      "lop": "12A08",
+      "name": "Lê Hoàng Thi Thơ"
+    },
+    {
+      "stt": "39",
+      "lop": "12A08",
+      "name": "Nguyễn Trần Vĩnh Thụy"
+    },
+    {
+      "stt": "40",
+      "lop": "12A08",
+      "name": "Nguyễn Ngọc Minh Thư"
+    },
+    {
+      "stt": "41",
+      "lop": "12A08",
+      "name": "Lê Nguyễn Minh Thương"
+    },
+    {
+      "stt": "42",
+      "lop": "12A08",
+      "name": "Lê Nguyễn Hoàng Thy"
+    },
+    {
+      "stt": "43",
+      "lop": "12A08",
+      "name": "Lê Vũ Đức Tiến"
+    },
+    {
+      "stt": "44",
+      "lop": "12A08",
+      "name": "Nguyễn Thiện Toàn"
+    },
+    {
+      "stt": "45",
+      "lop": "12A08",
+      "name": "Đỗ Võ Minh Tới"
+    },
+    {
+      "stt": "46",
+      "lop": "12A08",
+      "name": "Nguyễn Ngọc Quỳnh Trâm"
+    },
+    {
+      "stt": "47",
+      "lop": "12A08",
+      "name": "Bùi Quốc Trung"
+    },
+    {
+      "stt": "48",
+      "lop": "12A08",
+      "name": "Vũ Minh Thanh Tùng"
+    },
+    {
+      "stt": "49",
+      "lop": "12A08",
+      "name": "Phan Quang Vinh"
+    },
+    {
+      "stt": "50",
+      "lop": "12A08",
+      "name": "Lê Ngọc Tường Vy"
+    },
+    {
+      "stt": "51",
+      "lop": "12A08",
+      "name": "Trần Nguyễn Tường Vy"
+    },
+    {
+      "stt": "52",
+      "lop": "12A08",
+      "name": "Lê Thị Qúy Vy"
+    }
+  ],
+  "12A13": [
+    {
+      "stt": "1",
+      "lop": "12A13",
+      "name": "Đặng Hà Anh"
+    },
+    {
+      "stt": "2",
+      "lop": "12A13",
+      "name": "Đặng Hải Anh"
+    },
+    {
+      "stt": "3",
+      "lop": "12A13",
+      "name": "Mai Phương Anh"
+    },
+    {
+      "stt": "4",
+      "lop": "12A13",
+      "name": "Lê Tuấn Anh"
+    },
+    {
+      "stt": "5",
+      "lop": "12A13",
+      "name": "Lê Tùng Anh"
+    },
+    {
+      "stt": "6",
+      "lop": "12A13",
+      "name": "Nguyễn Hoàng Bách"
+    },
+    {
+      "stt": "7",
+      "lop": "12A13",
+      "name": "Huỳnh Phúc Gia Bảo"
+    },
+    {
+      "stt": "8",
+      "lop": "12A13",
+      "name": "Nguyễn Quốc Bảo"
+    },
+    {
+      "stt": "9",
+      "lop": "12A13",
+      "name": "Nhữ Đình Quốc Bình"
+    },
+    {
+      "stt": "10",
+      "lop": "12A13",
+      "name": "Trần Ngọc Thùy Dương"
+    },
+    {
+      "stt": "11",
+      "lop": "12A13",
+      "name": "Nguyễn Hải Đăng"
+    },
+    {
+      "stt": "12",
+      "lop": "12A13",
+      "name": "Trần Trung Hiếu"
+    },
+    {
+      "stt": "13",
+      "lop": "12A13",
+      "name": "Lê Gia Huy"
+    },
+    {
+      "stt": "14",
+      "lop": "12A13",
+      "name": "Đào Hoàng Gia Huy"
+    },
+    {
+      "stt": "15",
+      "lop": "12A13",
+      "name": "Lê Phạm Minh Huy"
+    },
+    {
+      "stt": "16",
+      "lop": "12A13",
+      "name": "Huỳnh Tuấn Hưng"
+    },
+    {
+      "stt": "17",
+      "lop": "12A13",
+      "name": "Phạm Gia Khang"
+    },
+    {
+      "stt": "18",
+      "lop": "12A13",
+      "name": "Nguyễn Trần Hoàng Khang"
+    },
+    {
+      "stt": "19",
+      "lop": "12A13",
+      "name": "Trần Ngô Tuấn Khoa"
+    },
+    {
+      "stt": "20",
+      "lop": "12A13",
+      "name": "Trần Thiện Khoa"
+    },
+    {
+      "stt": "21",
+      "lop": "12A13",
+      "name": "Nguyễn Lâm Khương"
+    },
+    {
+      "stt": "22",
+      "lop": "12A13",
+      "name": "Nguyễn Phan Trung Kiên"
+    },
+    {
+      "stt": "23",
+      "lop": "12A13",
+      "name": "Nguyễn Ngọc Hải Lam"
+    },
+    {
+      "stt": "24",
+      "lop": "12A13",
+      "name": "Nguyễn Trắc Gia Mẫn"
+    },
+    {
+      "stt": "25",
+      "lop": "12A13",
+      "name": "Đoàn Anh Minh"
+    },
+    {
+      "stt": "26",
+      "lop": "12A13",
+      "name": "Đoàn Hoàng Minh"
+    },
+    {
+      "stt": "27",
+      "lop": "12A13",
+      "name": "Hoàng Thiên Minh"
+    },
+    {
+      "stt": "28",
+      "lop": "12A13",
+      "name": "Huỳnh Trần Anh Minh"
+    },
+    {
+      "stt": "29",
+      "lop": "12A13",
+      "name": "Nguyễn Lê Phương Nam"
+    },
+    {
+      "stt": "30",
+      "lop": "12A13",
+      "name": "Lê Nguyễn Quốc Nam"
+    },
+    {
+      "stt": "31",
+      "lop": "12A13",
+      "name": "Nguyễn Đoàn Khánh Ngọc"
+    },
+    {
+      "stt": "32",
+      "lop": "12A13",
+      "name": "Nguyễn Hữu Phúc"
+    },
+    {
+      "stt": "33",
+      "lop": "12A13",
+      "name": "Nguyễn Minh Quân"
+    },
+    {
+      "stt": "34",
+      "lop": "12A13",
+      "name": "Hoàng Vương Quân"
+    },
+    {
+      "stt": "35",
+      "lop": "12A13",
+      "name": "Nguyễn Trường Sơn"
+    },
+    {
+      "stt": "36",
+      "lop": "12A13",
+      "name": "Lê Nguyên Thịnh"
+    },
+    {
+      "stt": "37",
+      "lop": "12A13",
+      "name": "Lại Thái Thịnh"
+    },
+    {
+      "stt": "38",
+      "lop": "12A13",
+      "name": "Hà Minh Thư"
+    },
+    {
+      "stt": "39",
+      "lop": "12A13",
+      "name": "Nguyễn Ngọc Minh Thư"
+    },
+    {
+      "stt": "40",
+      "lop": "12A13",
+      "name": "Trần Nhật Trường"
+    },
+    {
+      "stt": "41",
+      "lop": "12A13",
+      "name": "Nguyễn Ngọc Anh Tuấn"
+    },
+    {
+      "stt": "42",
+      "lop": "12A13",
+      "name": "Nguyễn Ngọc Phương Vi"
+    },
+    {
+      "stt": "43",
+      "lop": "12A13",
+      "name": "Võ Quốc Vinh"
+    },
+    {
+      "stt": "44",
+      "lop": "12A13",
+      "name": "Nguyễn Thành Vinh"
+    },
+    {
+      "stt": "45",
+      "lop": "12A13",
+      "name": "Phan Ngọc Phương Vy"
+    },
+    {
+      "stt": "46",
+      "lop": "12A13",
+      "name": "Nguyễn Vũ Lan Vy"
+    }
+  ],
+  "12A21": [
+    {
+      "stt": "1",
+      "lop": "12A21",
+      "name": "Lâm Tuyết An"
+    },
+    {
+      "stt": "2",
+      "lop": "12A21",
+      "name": "Lê Bá Trâm Anh"
+    },
+    {
+      "stt": "3",
+      "lop": "12A21",
+      "name": "Nguyễn Ngọc Vy Anh"
+    },
+    {
+      "stt": "4",
+      "lop": "12A21",
+      "name": "Phan Vân Anh"
+    },
+    {
+      "stt": "5",
+      "lop": "12A21",
+      "name": "Nguyễn Thị Ngọc Ánh"
+    },
+    {
+      "stt": "6",
+      "lop": "12A21",
+      "name": "Nguyễn Thị Thanh Bình"
+    },
+    {
+      "stt": "7",
+      "lop": "12A21",
+      "name": "Nguyễn Hoàng Mỹ Diệu"
+    },
+    {
+      "stt": "8",
+      "lop": "12A21",
+      "name": "Lai Vũ Minh Duy"
+    },
+    {
+      "stt": "9",
+      "lop": "12A21",
+      "name": "Trần Nguyễn Ngân Hà"
+    },
+    {
+      "stt": "10",
+      "lop": "12A21",
+      "name": "Hà Thanh Hà"
+    },
+    {
+      "stt": "11",
+      "lop": "12A21",
+      "name": "Trần Thị Thu Hà"
+    },
+    {
+      "stt": "12",
+      "lop": "12A21",
+      "name": "Đinh Nguyễn Quang Hải"
+    },
+    {
+      "stt": "13",
+      "lop": "12A21",
+      "name": "Lâm Gia Hân"
+    },
+    {
+      "stt": "14",
+      "lop": "12A21",
+      "name": "Nguyễn Ngọc Gia Hân"
+    },
+    {
+      "stt": "15",
+      "lop": "12A21",
+      "name": "Nguyễn Hà Diệu Hiền"
+    },
+    {
+      "stt": "16",
+      "lop": "12A21",
+      "name": "Huỳnh Xuân Hồng"
+    },
+    {
+      "stt": "17",
+      "lop": "12A21",
+      "name": "Lê Hùng Huy"
+    },
+    {
+      "stt": "18",
+      "lop": "12A21",
+      "name": "Huỳnh An Khang"
+    },
+    {
+      "stt": "19",
+      "lop": "12A21",
+      "name": "Nguyễn Nam Khánh"
+    },
+    {
+      "stt": "20",
+      "lop": "12A21",
+      "name": "Phùng Anh Khoa"
+    },
+    {
+      "stt": "21",
+      "lop": "12A21",
+      "name": "Võ Đăng Khôi"
+    },
+    {
+      "stt": "22",
+      "lop": "12A21",
+      "name": "Đỗ Huỳnh Đăng Khôi"
+    },
+    {
+      "stt": "23",
+      "lop": "12A21",
+      "name": "Phạm Thị Thiên Kim"
+    },
+    {
+      "stt": "24",
+      "lop": "12A21",
+      "name": "Huỳnh Hải Lam"
+    },
+    {
+      "stt": "25",
+      "lop": "12A21",
+      "name": "Ngô Đinh Nhật Lan"
+    },
+    {
+      "stt": "26",
+      "lop": "12A21",
+      "name": "Nguyễn Hoàng Lân"
+    },
+    {
+      "stt": "27",
+      "lop": "12A21",
+      "name": "Trần Khánh Linh"
+    },
+    {
+      "stt": "28",
+      "lop": "12A21",
+      "name": "Lê Nguyễn Kim Lộc"
+    },
+    {
+      "stt": "29",
+      "lop": "12A21",
+      "name": "Nguyễn Thành Lộc"
+    },
+    {
+      "stt": "30",
+      "lop": "12A21",
+      "name": "Nguyễn Dương Minh"
+    },
+    {
+      "stt": "31",
+      "lop": "12A21",
+      "name": "Hoàng Lê Hồng Minh"
+    },
+    {
+      "stt": "32",
+      "lop": "12A21",
+      "name": "Tuấn Nguyên Nhật Minh"
+    },
+    {
+      "stt": "33",
+      "lop": "12A21",
+      "name": "Nguyễn Trần Nhật Minh"
+    },
+    {
+      "stt": "34",
+      "lop": "12A21",
+      "name": "Đinh Thảo My"
+    },
+    {
+      "stt": "35",
+      "lop": "12A21",
+      "name": "Bùi Nhất Nam"
+    },
+    {
+      "stt": "36",
+      "lop": "12A21",
+      "name": "Trang Hà Thanh Ngân"
+    },
+    {
+      "stt": "37",
+      "lop": "12A21",
+      "name": "Trần Khánh Ngọc"
+    },
+    {
+      "stt": "38",
+      "lop": "12A21",
+      "name": "Trần Ngọc Thảo Nhi"
+    },
+    {
+      "stt": "39",
+      "lop": "12A21",
+      "name": "Trần Ngọc Yến Nhi"
+    },
+    {
+      "stt": "40",
+      "lop": "12A21",
+      "name": "Khổng Vũ Quỳnh Như"
+    },
+    {
+      "stt": "41",
+      "lop": "12A21",
+      "name": "Bùi Đặng Trúc Phương"
+    },
+    {
+      "stt": "42",
+      "lop": "12A21",
+      "name": "Vương Đình Quốc Thái"
+    },
+    {
+      "stt": "43",
+      "lop": "12A21",
+      "name": "Phạm Lan Thảo"
+    },
+    {
+      "stt": "44",
+      "lop": "12A21",
+      "name": "Huỳnh Thị Xuân Thảo"
+    },
+    {
+      "stt": "45",
+      "lop": "12A21",
+      "name": "Vũ Lê Bảo Trân"
+    },
+    {
+      "stt": "46",
+      "lop": "12A21",
+      "name": "Bùi Ngọc Bảo Trân"
+    },
+    {
+      "stt": "47",
+      "lop": "12A21",
+      "name": "Võ Phạm Khánh Trình"
+    },
+    {
+      "stt": "48",
+      "lop": "12A21",
+      "name": "Phạm Trần Mỹ Trúc"
+    },
+    {
+      "stt": "49",
+      "lop": "12A21",
+      "name": "Nguyễn Ngọc Cẩm Tú"
+    },
+    {
+      "stt": "50",
+      "lop": "12A21",
+      "name": "Lê Phan Thanh Vân"
+    },
+    {
+      "stt": "51",
+      "lop": "12A21",
+      "name": "Nguyễn Thụy Tường Vy"
+    }
+  ]
+}

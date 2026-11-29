@@ -1,0 +1,2572 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Bảng Kiểm Đánh Giá Đồng Đẳng - Ngữ Văn THPT</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --secondary: #0f766e;
+      --secondary-light: #f0fdfa;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-focus: #3b82f6;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --warning: #d97706;
+      --warning-light: #fffbeb;
+      --success: #16a34a;
+      --success-light: #f0fdf4;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 110px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #2563eb 100%);
+      color: #ffffff;
+      padding: 22px 16px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      padding: 3px 12px;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .header h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .header p {
+      font-size: 0.92rem;
+      opacity: 0.95;
+      max-width: 620px;
+      margin: 0 auto;
+      font-weight: 500;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 18px auto;
+      padding: 0 14px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grade-selector {
+      margin-bottom: 16px;
+    }
+
+    .grade-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .grade-tabs {
+      display: flex;
+      gap: 10px;
+    }
+
+    .grade-btn {
+      flex: 1;
+      padding: 13px 10px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text-sub);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .grade-btn small {
+      font-size: 0.76rem;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .grade-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 620px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    label span.req {
+      color: var(--danger);
+      font-weight: bold;
+    }
+
+    select, textarea, input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      background-color: #ffffff;
+      color: var(--text-main);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    select:focus, textarea:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 72px;
+      line-height: 1.45;
+    }
+
+    .alert {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    .alert-info {
+      background: var(--primary-light);
+      color: #1e40af;
+      border: 1px solid var(--primary-border);
+    }
+
+    .alert-warn {
+      background: var(--warning-light);
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .alert-danger {
+      background: var(--danger-light);
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .group-banner {
+      background: linear-gradient(90deg, #1e293b 0%, #334155 100%);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin: 22px 0 14px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .group-banner span.group-badge {
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 16px 0 10px 0;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .criterion-item {
+      padding: 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      background: #fafbfc;
+      transition: all 0.2s ease;
+    }
+
+    .criterion-item.scored {
+      background: #ffffff;
+      border-color: #93c5fd;
+      box-shadow: 0 2px 4px rgba(37, 99, 235, 0.05);
+    }
+
+    .criterion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .criterion-text {
+      font-size: 0.93rem;
+      line-height: 1.5;
+      color: var(--text-main);
+      flex: 1;
+    }
+
+    .criterion-code {
+      font-weight: 700;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .criterion-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .criterion-item.scored .criterion-badge {
+      background: #dbeafe;
+      color: var(--primary);
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+    }
+
+    @media (max-width: 540px) {
+      .score-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+      }
+    }
+
+    .score-btn {
+      padding: 9px 0;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .score-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .score-btn.selected {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 4px rgba(29, 78, 216, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1.5px solid #cbd5e1;
+      padding: 10px 16px;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      gap: 12px;
+    }
+
+    .score-summary-container {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      overflow-x: auto;
+    }
+
+    .score-box {
+      text-align: center;
+      min-width: 64px;
+    }
+
+    .score-box span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .score-box strong {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .score-box.total {
+      padding-left: 10px;
+      border-left: 1.5px dashed #cbd5e1;
+      min-width: 76px;
+    }
+
+    .score-box.total strong {
+      color: var(--danger);
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .progress-pill {
+      font-size: 0.74rem;
+      color: var(--secondary);
+      font-weight: 700;
+      background: var(--secondary-light);
+      padding: 2px 8px;
+      border-radius: 9999px;
+      display: block;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.3);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      min-width: 130px;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: linear-gradient(135deg, #1e40af, #1d4ed8);
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:disabled {
+      background: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
+
+    #success-screen {
+      display: none;
+      text-align: center;
+      padding: 24px 14px;
+    }
+
+    .success-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      max-width: 620px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+    }
+
+    .check-icon {
+      width: 72px;
+      height: 72px;
+      background: var(--success-light);
+      color: var(--success);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin: 0 auto 16px auto;
+      border: 2px solid #bbf7d0;
+    }
+
+    .receipt-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin: 20px 0;
+      text-align: left;
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed #e2e8f0;
+      padding: 6px 0;
+    }
+
+    .receipt-row:last-child {
+      border-bottom: none;
+    }
+
+    .receipt-row span.label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .receipt-row span.value {
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: right;
+    }
+
+    .receipt-row span.value.total-highlight {
+      color: var(--danger);
+      font-size: 1.15rem;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-badge">Hệ Thống Đánh Giá Học Tập</div>
+  <h1>Bảng Kiểm Đánh Giá Đồng Đẳng</h1>
+  <p id="topic-subtitle">Kiểu bài: Viết bài văn nghị luận về một vấn đề liên quan đến tuổi trẻ</p>
+</header>
+
+<main class="container" id="main-form">
+
+  <section class="card">
+    <div class="card-title">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+      1. Thông tin bài viết & Người đánh giá
+    </div>
+
+    <div class="grade-selector">
+      <label class="grade-label">Chọn khối lớp học tập: <span class="req">*</span></label>
+      <div class="grade-tabs">
+        <button type="button" class="grade-btn active" id="tab-khoi-12" onclick="chonKhoi('12')">
+          NGỮ VĂN 12
+          <small>Nghị luận về tuổi trẻ</small>
+        </button>
+        <button type="button" class="grade-btn" id="tab-khoi-10" onclick="chonKhoi('10')">
+          NGỮ VĂN 10
+          <small>Thuyết phục từ bỏ thói quen</small>
+        </button>
+      </div>
+    </div>
+
+    <div id="loading-status" class="alert alert-info">
+      Đang tải danh sách học sinh từ hệ thống Google Sheets...
+    </div>
+
+    <div class="form-group">
+      <label for="select-lop">Chọn Lớp học: <span class="req">*</span></label>
+      <select id="select-lop" onchange="capNhatDanhSachHS()">
+        <option value="">-- Chọn lớp học --</option>
+      </select>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="select-tacgia">Tác giả bài viết (Bạn được chấm): <span class="req">*</span></label>
+        <select id="select-tacgia" onchange="kiemTraTrungTen()">
+          <option value="">-- Chọn STT & Tác giả bài viết --</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="select-nguoicham">Bạn đánh giá chéo (Người chấm): <span class="req">*</span></label>
+        <select id="select-nguoicham" onchange="kiemTraTrungTen()">
+          <option value="">-- Chọn STT & Tên của bạn --</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="warn-trung" class="alert alert-warn" style="display:none;">
+      <strong>Lưu ý:</strong> Tác giả bài viết và Bạn đánh giá chéo không được trùng tên nhau. Hãy chọn đúng tên bạn được phân công đánh giá!
+    </div>
+  </section>
+
+  <section id="rubric-container"></section>
+
+  <section class="card">
+    <div class="card-title">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+      II. Phản hồi rút kinh nghiệm & Củng cố kiểu bài
+    </div>
+
+    <div class="form-group">
+      <label for="txt-diemsang">
+        1. Góp ý của bạn đánh giá chéo – Điểm sáng học hỏi được: <span class="req">*</span>
+      </label>
+      <textarea id="txt-diemsang" placeholder="Ghi nhận rõ những ưu điểm nổi bật, câu văn hay, dẫn chứng thuyết phục trong bài viết của bạn..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="txt-caithien">
+        2. Góp ý của bạn đánh giá chéo – Yêu cầu cần cải thiện: <span class="req">*</span>
+      </label>
+      <textarea id="txt-caithien" placeholder="Chỉ ra cụ thể tiêu chí còn thiếu sót, lập luận chưa chặt chẽ hoặc điểm cần sửa đổi bổ sung..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="txt-lamtot">
+        3. Tự rút kinh nghiệm của tác giả – Phần làm tốt nhất ở kiểu bài này: <span class="req">*</span>
+      </label>
+      <textarea id="txt-lamtot" placeholder="Tác giả tự nhận xét phần bản thân tâm đắc nhất khi thực hiện kiểu bài này..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="txt-baihoc">
+        4. Tự rút kinh nghiệm của tác giả – Bài học rút ra cho bài viết sau: <span class="req">*</span>
+      </label>
+      <textarea id="txt-baihoc" placeholder="Bài học, kĩ năng cốt lõi cần lưu ý và phát huy ở các bài viết tiếp theo..."></textarea>
+    </div>
+  </section>
+
+</main>
+
+<div class="container" id="success-screen">
+  <div class="success-card">
+    <div class="check-icon">✓</div>
+    <h2 style="margin:0 0 8px 0; color:#15803d; font-size:1.4rem;">Đã Gửi Đánh Giá Thành Công!</h2>
+    <p style="color:#4b5563; font-size:0.95rem;">Kết quả đánh giá đồng đẳng đã được ghi nhận vào cơ sở dữ liệu của giáo viên.</p>
+
+    <div class="receipt-box" id="receipt-details"></div>
+
+    <p style="color:#64748b; font-size:0.85rem; margin-bottom:16px;">
+      Em có thể chụp ảnh màn hình biên lai trên để làm minh chứng học tập nếu được yêu cầu.
+    </p>
+
+    <button type="button" class="btn-submit" style="width:100%;" onclick="location.reload()">
+      Tiến hành chấm bài viết khác
+    </button>
+  </div>
+</div>
+
+<footer class="bottom-bar" id="bottom-bar">
+  <div class="score-summary-container">
+    <div class="score-box">
+      <span>Nhóm 1 (5đ)</span>
+      <strong id="lbl-nhom1">0.00</strong>
+    </div>
+    <div class="score-box">
+      <span>Nhóm 2 (5đ)</span>
+      <strong id="lbl-nhom2">0.00</strong>
+    </div>
+    <div class="score-box total">
+      <span>TỔNG (10đ)</span>
+      <strong id="lbl-tong">0.00</strong>
+    </div>
+    <div>
+      <span class="progress-pill" id="lbl-tiendo">0 / 15 tiêu chí</span>
+    </div>
+  </div>
+
+  <button type="button" class="btn-submit" id="btn-submit" onclick="guiKetQua()">
+    Gửi kết quả
+  </button>
+</footer>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWEaJm4DhJGJWKlHWbenS7CcNGGNupNcevPRU9yDKyf0a_jCttqTQ7mOX6vuGfV7siDA/exec";
+
+const RUBRIC_DATA = {
+  "12": {
+    subtitle: "Kiểu bài: Viết bài văn nghị luận về một vấn đề liên quan đến tuổi trẻ",
+    nhom1Title: "NHÓM 1: CẤU TRÚC MỞ – THÂN – KẾT CỦA KIỂU BÀI",
+    nhom1Note: "10 ý × 10 = 100 điểm → Quy đổi tối đa 5,0 điểm",
+    nhom2Title: "NHÓM 2: KĨ NĂNG VIẾT, THỰC HIỆN HƯỚNG DẪN & CHỮ VIẾT",
+    nhom2Note: "5 ý × 10 = 50 điểm → Quy đổi tối đa 5,0 điểm",
+    sections: [
+      { 
+        group: 1, 
+        title: "1. Mở bài", 
+        items: [
+          { id: "1.1", text: "Dẫn dắt bối cảnh thời đại tự nhiên, hấp dẫn, định hướng đúng trọng tâm đề bài." },
+          { id: "1.2", text: "Nêu rõ ràng, chính xác và đóng khung [ ] câu nêu Luận đề [LĐề]." }
+        ]
+      },
+      { 
+        group: 1, 
+        title: "2. Thân bài – Ý 1 (Giải thích & Thực trạng)", 
+        items: [
+          { id: "2.1", text: "Giải thích rõ ràng, chuẩn xác các khái niệm, từ khóa trọng tâm của vấn đề." },
+          { id: "2.2", text: "Khái quát được biểu hiện, thực trạng đáng suy ngẫm của tuổi trẻ hiện nay." }
+        ]
+      },
+      { 
+        group: 1, 
+        title: "3. Thân bài – Ý 2 (Bàn luận trọng tâm)", 
+        items: [
+          { id: "3.1", text: "Xây dựng được ít nhất 2 luận điểm mạch lạc, sâu sắc (gạch chân 2 nét)." },
+          { id: "3.2", text: "Triển khai lí lẽ thuyết phục kết hợp dẫn chứng tiêu biểu, xác thực (gạch chân 1 nét)." }
+        ]
+      },
+      { 
+        group: 1, 
+        title: "4. Thân bài – Ý 3 (Phản biện & Giải pháp)", 
+        items: [
+          { id: "4.1", text: "Có nội dung mở rộng, đối thoại phản biện sắc bén với quan điểm trái chiều [PB]." },
+          { id: "4.2", text: "Đề xuất được giải pháp hành động cụ thể, khả thi cho người trẻ [GP]." }
+        ]
+      },
+      { 
+        group: 1, 
+        title: "5. Kết bài", 
+        items: [
+          { id: "5.1", text: "Khẳng định lại ý nghĩa, tầm vóc của vấn đề nghị luận đối với tuổi trẻ." },
+          { id: "5.2", text: "Rút ra bài học nhận thức, hành động và gửi thông điệp giàu sức gợi." }
+        ]
+      },
+      { 
+        group: 2, 
+        title: "6. Kĩ năng viết & Thực hiện hướng dẫn", 
+        items: [
+          { id: "6.1", text: "Lập luận chặt chẽ, sắc sảo; diễn đạt giàu sức thuyết phục, thể hiện góc nhìn riêng." },
+          { id: "6.2", text: "Sử dụng mạch lạc và khoanh tròn ≥ 5 từ nối, gạch sóng phép lặp/thế, ghi [LK]." },
+          { id: "6.3", text: "Thực hiện đầy đủ thao tác mã hóa hai màu bút trên bài viết đúng quy ước." }
+        ]
+      },
+      { 
+        group: 2, 
+        title: "7. Chữ viết & Sự nghiêm túc", 
+        items: [
+          { id: "7.1", text: "Viết tay đủ dung lượng quy định (tối thiểu 1,5 – 2 trang giấy kẻ ngang)." },
+          { id: "7.2", text: "Chữ viết rõ ràng, đều nét, cẩn thận; xuống dòng tách đoạn mạch lạc, sạch sẽ." }
+        ]
+      }
+    ]
+  },
+  "10": {
+    subtitle: "Kiểu bài: Viết bài luận thuyết phục người khác từ bỏ một thói quen hay quan niệm",
+    nhom1Title: "NHÓM 1: CẤU TRÚC MỞ – THÂN – KẾT CỦA KIỂU BÀI",
+    nhom1Note: "10 ý × 10 = 100 điểm → Quy đổi tối đa 5,0 điểm",
+    nhom2Title: "NHÓM 2: KĨ NĂNG VIẾT, THỰC HIỆN HƯỚNG DẪN & CHỮ VIẾT",
+    nhom2Note: "5 ý × 10 = 50 điểm → Quy đổi tối đa 5,0 điểm",
+    sections: [
+      { 
+        group: 1, 
+        title: "1. Mở bài", 
+        items: [
+          { id: "1.1", text: "Tạo được không khí giao tiếp gần gũi, tự nhiên, tôn trọng người nghe." },
+          { id: "1.2", text: "Nêu rõ ràng và đóng khung [ ] đúng thói quen / quan niệm cần thuyết phục từ bỏ." }
+        ]
+      },
+      { 
+        group: 1, 
+        title: "2. Thân bài – Ý 1 (Biểu hiện & Đồng cảm)", 
+        items: [
+          { id: "2.1", text: "Chỉ ra được biểu hiện cụ thể, chân thực của thói quen / quan niệm cần từ bỏ." },
+          { id: "2.2", text: "Thể hiện sự thấu hiểu tâm lí, lí do người nghe duy trì thói quen / quan niệm đó [ĐC]." }
+        ]
+      },
+      { 
+        group: 1, 
+        title: "3. Thân bài – Ý 2 (Phân tích tác hại)", 
+        items: [
+          { id: "3.1", text: "Nêu được ít nhất 2 luận điểm phân tích rõ tác hại / bất cập (gạch chân 2 nét)." },
+          { id: "3.2", text: "Triển khai lí lẽ sắc bén kết hợp bằng chứng thực tế xác thực (gạch chân 1 nét)." }
+        ]
+      },
+      { 
+        group: 1, 
+        title: "4. Thân bài – Ý 3 (Lợi ích & Giải pháp)", 
+        items: [
+          { id: "4.1", text: "Chỉ ra được những lợi ích tích cực, thiết thực khi từ bỏ thói quen / quan niệm." },
+          { id: "4.2", text: "Đề xuất giải pháp cụ thể, khả thi, vừa sức và bày tỏ thiện chí đồng hành [GP]." }
+        ]
+      },
+      { 
+        group: 1, 
+        title: "5. Kết bài", 
+        items: [
+          { id: "5.1", text: "Khẳng định lại ý nghĩa, tầm quan trọng của việc từ bỏ thói quen / quan niệm." },
+          { id: "5.2", text: "Gửi lời động viên chân thành, bày tỏ niềm tin vào sự thay đổi của người nghe." }
+        ]
+      },
+      { 
+        group: 2, 
+        title: "6. Kĩ năng viết & Thực hiện hướng dẫn", 
+        items: [
+          { id: "6.1", text: "Giọng điệu chân thành, khách quan, tôn trọng, tránh áp đặt hay chỉ trích." },
+          { id: "6.2", text: "Sử dụng mạch lạc và khoanh tròn ≥ 5 từ nối, gạch sóng phép lặp/thế, ghi [LK]." },
+          { id: "6.3", text: "Thực hiện đầy đủ thao tác mã hóa hai màu bút trên bài viết đúng quy ước." }
+        ]
+      },
+      { 
+        group: 2, 
+        title: "7. Chữ viết & Sự nghiêm túc", 
+        items: [
+          { id: "7.1", text: "Viết tay đủ dung lượng quy định (tối thiểu 1,5 – 2 trang giấy kẻ ngang)." },
+          { id: "7.2", text: "Chữ viết rõ ràng, đều nét, cẩn thận; xuống dòng tách đoạn mạch lạc, sạch sẽ." }
+        ]
+      }
+    ]
+  }
+};
+
+let currentKhoi = "12";
+let scores = {};
+let danhSachLopHS = {
+  "10A01": [
+    {
+      "stt": "1",
+      "lop": "10A01",
+      "name": "Lý Gia An"
+    },
+    {
+      "stt": "2",
+      "lop": "10A01",
+      "name": "Nguyễn Ngọc Trâm Anh"
+    },
+    {
+      "stt": "3",
+      "lop": "10A01",
+      "name": "Lê Trần Hoàng Anh"
+    },
+    {
+      "stt": "4",
+      "lop": "10A01",
+      "name": "Lê Tuấn Anh"
+    },
+    {
+      "stt": "5",
+      "lop": "10A01",
+      "name": "Nguyễn Bùi Gia Bảo"
+    },
+    {
+      "stt": "6",
+      "lop": "10A01",
+      "name": "Nguyễn Hoàng Bảo"
+    },
+    {
+      "stt": "7",
+      "lop": "10A01",
+      "name": "Vũ Thanh Bình"
+    },
+    {
+      "stt": "8",
+      "lop": "10A01",
+      "name": "Phạm Ngọc Thiên Di"
+    },
+    {
+      "stt": "9",
+      "lop": "10A01",
+      "name": "Trần Ngọc Ánh Dương"
+    },
+    {
+      "stt": "10",
+      "lop": "10A01",
+      "name": "Lê Hải Đăng"
+    },
+    {
+      "stt": "11",
+      "lop": "10A01",
+      "name": "Huỳnh Đại Vũ Hải"
+    },
+    {
+      "stt": "12",
+      "lop": "10A01",
+      "name": "Hồ Nguyễn Gia Hân"
+    },
+    {
+      "stt": "13",
+      "lop": "10A01",
+      "name": "Dương Gia Huy"
+    },
+    {
+      "stt": "14",
+      "lop": "10A01",
+      "name": "Lê Minh Huy"
+    },
+    {
+      "stt": "15",
+      "lop": "10A01",
+      "name": "Lê Minh Hưng"
+    },
+    {
+      "stt": "16",
+      "lop": "10A01",
+      "name": "Trương Nguyên Khang"
+    },
+    {
+      "stt": "17",
+      "lop": "10A01",
+      "name": "Nguyễn Trung Khang"
+    },
+    {
+      "stt": "18",
+      "lop": "10A01",
+      "name": "Phạm Ngọc Khánh"
+    },
+    {
+      "stt": "19",
+      "lop": "10A01",
+      "name": "Nguyễn Thanh Lâm"
+    },
+    {
+      "stt": "20",
+      "lop": "10A01",
+      "name": "Nguyễn Hồng Khánh Linh"
+    },
+    {
+      "stt": "21",
+      "lop": "10A01",
+      "name": "Trần Khánh Linh"
+    },
+    {
+      "stt": "22",
+      "lop": "10A01",
+      "name": "Phạm Thị Mai Linh"
+    },
+    {
+      "stt": "23",
+      "lop": "10A01",
+      "name": "Nguyễn Hoàng Long"
+    },
+    {
+      "stt": "24",
+      "lop": "10A01",
+      "name": "Lê Vũ Hoàng Minh"
+    },
+    {
+      "stt": "25",
+      "lop": "10A01",
+      "name": "Nguyễn Trần Hải My"
+    },
+    {
+      "stt": "26",
+      "lop": "10A01",
+      "name": "Đoàn Trịnh Thảo My"
+    },
+    {
+      "stt": "27",
+      "lop": "10A01",
+      "name": "Đặng Thục Nghi"
+    },
+    {
+      "stt": "28",
+      "lop": "10A01",
+      "name": "Nguyễn Đoàn Khánh Ngọc"
+    },
+    {
+      "stt": "29",
+      "lop": "10A01",
+      "name": "Nguyễn Hoàng Yến Nhi"
+    },
+    {
+      "stt": "30",
+      "lop": "10A01",
+      "name": "Nguyễn Huỳnh Kiều Nhi"
+    },
+    {
+      "stt": "31",
+      "lop": "10A01",
+      "name": "Trần Nguyễn Thảo Nhi"
+    },
+    {
+      "stt": "32",
+      "lop": "10A01",
+      "name": "Lê Bảo Nhiên"
+    },
+    {
+      "stt": "33",
+      "lop": "10A01",
+      "name": "Lê Bảo Như"
+    },
+    {
+      "stt": "34",
+      "lop": "10A01",
+      "name": "Nguyễn Đào Tấn Phát"
+    },
+    {
+      "stt": "35",
+      "lop": "10A01",
+      "name": "Trần Mạnh Phát"
+    },
+    {
+      "stt": "36",
+      "lop": "10A01",
+      "name": "Nguyễn Gia Phú"
+    },
+    {
+      "stt": "37",
+      "lop": "10A01",
+      "name": "Nguyễn Hoàng Thiên Phước"
+    },
+    {
+      "stt": "38",
+      "lop": "10A01",
+      "name": "Phan Hà Phương"
+    },
+    {
+      "stt": "39",
+      "lop": "10A01",
+      "name": "Nguyễn Huỳnh Khánh Phương"
+    },
+    {
+      "stt": "40",
+      "lop": "10A01",
+      "name": "Cao Minh Quân"
+    },
+    {
+      "stt": "41",
+      "lop": "10A01",
+      "name": "Phạm Nguyễn Ngọc Quỳnh"
+    },
+    {
+      "stt": "42",
+      "lop": "10A01",
+      "name": "Nguyễn Minh Thành"
+    },
+    {
+      "stt": "43",
+      "lop": "10A01",
+      "name": "Trương Hoàng Anh Thư"
+    },
+    {
+      "stt": "44",
+      "lop": "10A01",
+      "name": "Nguyễn Trần Ngọc Thy"
+    },
+    {
+      "stt": "45",
+      "lop": "10A01",
+      "name": "Nguyễn Hoàng Quang Tiến"
+    },
+    {
+      "stt": "46",
+      "lop": "10A01",
+      "name": "Đinh Quốc Toàn"
+    },
+    {
+      "stt": "47",
+      "lop": "10A01",
+      "name": "Phạm Huyền Trang"
+    },
+    {
+      "stt": "48",
+      "lop": "10A01",
+      "name": "Đặng Lê Thiên Trang"
+    },
+    {
+      "stt": "49",
+      "lop": "10A01",
+      "name": "Lê Hà Ngân Trúc"
+    },
+    {
+      "stt": "50",
+      "lop": "10A01",
+      "name": "Nguyễn Ngọc Tường Vy"
+    }
+  ],
+  "10A17": [
+    {
+      "stt": "1",
+      "lop": "10A17",
+      "name": "Đặng Nguyễn Dân An"
+    },
+    {
+      "stt": "2",
+      "lop": "10A17",
+      "name": "Phan Hoàng Ngọc Anh"
+    },
+    {
+      "stt": "3",
+      "lop": "10A17",
+      "name": "Nguyễn Minh Anh"
+    },
+    {
+      "stt": "4",
+      "lop": "10A17",
+      "name": "Tô Thảo Anh"
+    },
+    {
+      "stt": "5",
+      "lop": "10A17",
+      "name": "Nguyễn Thiên Anh"
+    },
+    {
+      "stt": "6",
+      "lop": "10A17",
+      "name": "Lâm Nguyễn Kim Bảo"
+    },
+    {
+      "stt": "7",
+      "lop": "10A17",
+      "name": "Hồ Linh Đan"
+    },
+    {
+      "stt": "8",
+      "lop": "10A17",
+      "name": "Đỗ Thành Đạt"
+    },
+    {
+      "stt": "9",
+      "lop": "10A17",
+      "name": "Phạm Hải Đăng"
+    },
+    {
+      "stt": "10",
+      "lop": "10A17",
+      "name": "Phùng Hữu Đức"
+    },
+    {
+      "stt": "11",
+      "lop": "10A17",
+      "name": "Cao Lê Việt Hà"
+    },
+    {
+      "stt": "12",
+      "lop": "10A17",
+      "name": "Nguyễn Ngọc Hiểu Hân"
+    },
+    {
+      "stt": "13",
+      "lop": "10A17",
+      "name": "Nguyễn Đức Hưng"
+    },
+    {
+      "stt": "14",
+      "lop": "10A17",
+      "name": "Nguyễn Ngọc Thiên Hương"
+    },
+    {
+      "stt": "15",
+      "lop": "10A17",
+      "name": "Dương Nhật Khang"
+    },
+    {
+      "stt": "16",
+      "lop": "10A17",
+      "name": "Đào Kiều Khanh"
+    },
+    {
+      "stt": "17",
+      "lop": "10A17",
+      "name": "Bùi Ngọc Ngân Khánh"
+    },
+    {
+      "stt": "18",
+      "lop": "10A17",
+      "name": "Trần Khoa"
+    },
+    {
+      "stt": "19",
+      "lop": "10A17",
+      "name": "Mai Hoàng Bảo Linh"
+    },
+    {
+      "stt": "20",
+      "lop": "10A17",
+      "name": "Lê Nguyễn Khánh Linh"
+    },
+    {
+      "stt": "21",
+      "lop": "10A17",
+      "name": "Bùi Nguyễn Kim Linh"
+    },
+    {
+      "stt": "22",
+      "lop": "10A17",
+      "name": "Nguyễn Phan Hà My"
+    },
+    {
+      "stt": "23",
+      "lop": "10A17",
+      "name": "Hoàng Thảo Ngân"
+    },
+    {
+      "stt": "24",
+      "lop": "10A17",
+      "name": "Vũ Thùy Ngân"
+    },
+    {
+      "stt": "25",
+      "lop": "10A17",
+      "name": "Phan Đông Nghi"
+    },
+    {
+      "stt": "26",
+      "lop": "10A17",
+      "name": "Nguyễn Hoàng Phương Nghi"
+    },
+    {
+      "stt": "27",
+      "lop": "10A17",
+      "name": "Nguyễn Lê Bảo Ngọc"
+    },
+    {
+      "stt": "28",
+      "lop": "10A17",
+      "name": "Nguyễn Ngọc Thảo Nguyên"
+    },
+    {
+      "stt": "29",
+      "lop": "10A17",
+      "name": "Nguyễn Đức Phát"
+    },
+    {
+      "stt": "30",
+      "lop": "10A17",
+      "name": "Đỗ Nguyễn Mai Phương"
+    },
+    {
+      "stt": "31",
+      "lop": "10A17",
+      "name": "Huỳnh Nguyễn Nam Phương"
+    },
+    {
+      "stt": "32",
+      "lop": "10A17",
+      "name": "Đào Minh Quân"
+    },
+    {
+      "stt": "33",
+      "lop": "10A17",
+      "name": "Lê Nguyễn Bảo Quyên"
+    },
+    {
+      "stt": "34",
+      "lop": "10A17",
+      "name": "Trần Hoàng Thiện"
+    },
+    {
+      "stt": "35",
+      "lop": "10A17",
+      "name": "Lê Thu Thuỷ"
+    },
+    {
+      "stt": "36",
+      "lop": "10A17",
+      "name": "Nguyễn Ngọc Anh Thư"
+    },
+    {
+      "stt": "37",
+      "lop": "10A17",
+      "name": "Võ Quỳnh Thy"
+    },
+    {
+      "stt": "38",
+      "lop": "10A17",
+      "name": "Nguyễn Phương Trang"
+    },
+    {
+      "stt": "39",
+      "lop": "10A17",
+      "name": "Ngô Lê Thiên Trân"
+    },
+    {
+      "stt": "40",
+      "lop": "10A17",
+      "name": "Dương Ngọc Khánh Trân"
+    },
+    {
+      "stt": "41",
+      "lop": "10A17",
+      "name": "Tô Khả Trí"
+    },
+    {
+      "stt": "42",
+      "lop": "10A17",
+      "name": "Nguyễn Ngọc Như Ý"
+    },
+    {
+      "stt": "43",
+      "lop": "10A17",
+      "name": "Bùi Quỳnh Như"
+    },
+    {
+      "stt": "43",
+      "lop": "10A17",
+      "name": "Đỗ Minh Giang"
+    }
+  ],
+  "10A18": [
+    {
+      "stt": "1",
+      "lop": "10A18",
+      "name": "Nguyễn Ngọc Minh Anh"
+    },
+    {
+      "stt": "2",
+      "lop": "10A18",
+      "name": "Nguyễn Thị Nhật Anh"
+    },
+    {
+      "stt": "3",
+      "lop": "10A18",
+      "name": "Nguyễn Thụy Bảo Ân"
+    },
+    {
+      "stt": "4",
+      "lop": "10A18",
+      "name": "Đặng Việt Bách"
+    },
+    {
+      "stt": "5",
+      "lop": "10A18",
+      "name": "Lê Quý Châu"
+    },
+    {
+      "stt": "6",
+      "lop": "10A18",
+      "name": "Nguyễn Trúc Giang"
+    },
+    {
+      "stt": "7",
+      "lop": "10A18",
+      "name": "Hoàng Khánh Hà"
+    },
+    {
+      "stt": "8",
+      "lop": "10A18",
+      "name": "Vũ Thái Hà"
+    },
+    {
+      "stt": "9",
+      "lop": "10A18",
+      "name": "Vương Việt Hà"
+    },
+    {
+      "stt": "10",
+      "lop": "10A18",
+      "name": "Nguyễn Hồ Diệu Hằng"
+    },
+    {
+      "stt": "11",
+      "lop": "10A18",
+      "name": "Lê Gia Hân"
+    },
+    {
+      "stt": "12",
+      "lop": "10A18",
+      "name": "Dương Ngọc Bảo Hân"
+    },
+    {
+      "stt": "13",
+      "lop": "10A18",
+      "name": "Trần Thị Bảo Hân"
+    },
+    {
+      "stt": "14",
+      "lop": "10A18",
+      "name": "Lê Trung Hiếu"
+    },
+    {
+      "stt": "15",
+      "lop": "10A18",
+      "name": "Lê Quang Huy"
+    },
+    {
+      "stt": "16",
+      "lop": "10A18",
+      "name": "Nguyễn Hoàng Nam Khánh"
+    },
+    {
+      "stt": "17",
+      "lop": "10A18",
+      "name": "Nguyễn Lưu Khánh Linh"
+    },
+    {
+      "stt": "18",
+      "lop": "10A18",
+      "name": "Võ Bích Loan"
+    },
+    {
+      "stt": "19",
+      "lop": "10A18",
+      "name": "Vũ Lê Tuấn Minh"
+    },
+    {
+      "stt": "20",
+      "lop": "10A18",
+      "name": "Nguyễn Bảo Ngân"
+    },
+    {
+      "stt": "21",
+      "lop": "10A18",
+      "name": "Trương Hồng Ngân"
+    },
+    {
+      "stt": "22",
+      "lop": "10A18",
+      "name": "Trương Khả Ngân"
+    },
+    {
+      "stt": "23",
+      "lop": "10A18",
+      "name": "Nguyễn Trần Khánh Ngân"
+    },
+    {
+      "stt": "24",
+      "lop": "10A18",
+      "name": "Nguyễn Thái Phương Nghi"
+    },
+    {
+      "stt": "25",
+      "lop": "10A18",
+      "name": "Trần Bảo Ngọc"
+    },
+    {
+      "stt": "26",
+      "lop": "10A18",
+      "name": "Nguyễn Nguyên Ngọc"
+    },
+    {
+      "stt": "27",
+      "lop": "10A18",
+      "name": "Phan Ngọc Thảo Nguyên"
+    },
+    {
+      "stt": "28",
+      "lop": "10A18",
+      "name": "Nguyễn Hiền Nhi"
+    },
+    {
+      "stt": "29",
+      "lop": "10A18",
+      "name": "Nguyễn Hải Phong"
+    },
+    {
+      "stt": "30",
+      "lop": "10A18",
+      "name": "Trần Đào Diễm Phúc"
+    },
+    {
+      "stt": "31",
+      "lop": "10A18",
+      "name": "Hoàng Nguyễn Hà Phương"
+    },
+    {
+      "stt": "32",
+      "lop": "10A18",
+      "name": "Bùi Nguyễn Thảo Phương"
+    },
+    {
+      "stt": "33",
+      "lop": "10A18",
+      "name": "Phan Thái Thanh Thư"
+    },
+    {
+      "stt": "34",
+      "lop": "10A18",
+      "name": "Lê Thị Thanh Thư"
+    },
+    {
+      "stt": "35",
+      "lop": "10A18",
+      "name": "Nguyễn Vũ Minh Thư"
+    },
+    {
+      "stt": "36",
+      "lop": "10A18",
+      "name": "Đỗ Hoàng Anh Thy"
+    },
+    {
+      "stt": "37",
+      "lop": "10A18",
+      "name": "Võ Hoàng Thiên Trang"
+    },
+    {
+      "stt": "38",
+      "lop": "10A18",
+      "name": "Hoàng Bảo Trân"
+    },
+    {
+      "stt": "39",
+      "lop": "10A18",
+      "name": "Hoàng Gia Bảo Trân"
+    },
+    {
+      "stt": "40",
+      "lop": "10A18",
+      "name": "Trần Mỹ Cát Tường"
+    },
+    {
+      "stt": "41",
+      "lop": "10A18",
+      "name": "Lê Trà Thục Uyên"
+    },
+    {
+      "stt": "42",
+      "lop": "10A18",
+      "name": "Nguyễn Khánh Vân"
+    },
+    {
+      "stt": "43",
+      "lop": "10A18",
+      "name": "Nguyễn Phạm Hải Vân"
+    },
+    {
+      "stt": "44",
+      "lop": "10A18",
+      "name": "Lê Vy"
+    },
+    {
+      "stt": "45",
+      "lop": "10A18",
+      "name": "Nguyễn Hoàng Yến"
+    }
+  ],
+  "12A08": [
+    {
+      "stt": "1",
+      "lop": "12A08",
+      "name": "Đồng Hà Anh"
+    },
+    {
+      "stt": "2",
+      "lop": "12A08",
+      "name": "Trần Hoàng Minh Anh"
+    },
+    {
+      "stt": "3",
+      "lop": "12A08",
+      "name": "Trần Lê Tuấn Anh"
+    },
+    {
+      "stt": "4",
+      "lop": "12A08",
+      "name": "Trần Nam Anh"
+    },
+    {
+      "stt": "5",
+      "lop": "12A08",
+      "name": "Nguyễn Quỳnh Anh"
+    },
+    {
+      "stt": "6",
+      "lop": "12A08",
+      "name": "Nguyễn Đắc Thiên Bảo"
+    },
+    {
+      "stt": "7",
+      "lop": "12A08",
+      "name": "Nguyễn Chí Cường"
+    },
+    {
+      "stt": "8",
+      "lop": "12A08",
+      "name": "Nguyễn Quốc Danh"
+    },
+    {
+      "stt": "9",
+      "lop": "12A08",
+      "name": "Ngô Quang Duy"
+    },
+    {
+      "stt": "10",
+      "lop": "12A08",
+      "name": "Lý Vĩnh Đạt"
+    },
+    {
+      "stt": "11",
+      "lop": "12A08",
+      "name": "Cao Hoàng Bảo Hân"
+    },
+    {
+      "stt": "12",
+      "lop": "12A08",
+      "name": "Trần Thị Mỹ Hân"
+    },
+    {
+      "stt": "13",
+      "lop": "12A08",
+      "name": "Nguyễn Thúy Hiền"
+    },
+    {
+      "stt": "14",
+      "lop": "12A08",
+      "name": "Nguyễn Minh Hiếu"
+    },
+    {
+      "stt": "15",
+      "lop": "12A08",
+      "name": "Nguyễn Thiện Hiếu"
+    },
+    {
+      "stt": "16",
+      "lop": "12A08",
+      "name": "Trần Thái Hòa"
+    },
+    {
+      "stt": "17",
+      "lop": "12A08",
+      "name": "Trần Thị Khánh Huyền"
+    },
+    {
+      "stt": "18",
+      "lop": "12A08",
+      "name": "Nguyễn Ngọc Quỳnh Hương"
+    },
+    {
+      "stt": "19",
+      "lop": "12A08",
+      "name": "Lê Cao Minh Khôi"
+    },
+    {
+      "stt": "20",
+      "lop": "12A08",
+      "name": "Trương Hoàng Khôi"
+    },
+    {
+      "stt": "21",
+      "lop": "12A08",
+      "name": "Lâm Ngọc Lan"
+    },
+    {
+      "stt": "22",
+      "lop": "12A08",
+      "name": "Lữ Cát Gia Lượng"
+    },
+    {
+      "stt": "23",
+      "lop": "12A08",
+      "name": "Nguyễn Minh Mẫn"
+    },
+    {
+      "stt": "24",
+      "lop": "12A08",
+      "name": "Nguyễn Xuân Minh"
+    },
+    {
+      "stt": "25",
+      "lop": "12A08",
+      "name": "Phạm Thị Trà My"
+    },
+    {
+      "stt": "26",
+      "lop": "12A08",
+      "name": "Nguyễn Vũ Hoàng Nam"
+    },
+    {
+      "stt": "27",
+      "lop": "12A08",
+      "name": "Nguyễn Phạm Thu Ngân"
+    },
+    {
+      "stt": "28",
+      "lop": "12A08",
+      "name": "Đỗ Lê Phương Nghi"
+    },
+    {
+      "stt": "29",
+      "lop": "12A08",
+      "name": "Nguyễn Vương Yến Nhi"
+    },
+    {
+      "stt": "30",
+      "lop": "12A08",
+      "name": "Uông Mai Thanh Phong"
+    },
+    {
+      "stt": "31",
+      "lop": "12A08",
+      "name": "Ngụy Gia Phúc"
+    },
+    {
+      "stt": "32",
+      "lop": "12A08",
+      "name": "Đặng Ngọc Ánh Phương"
+    },
+    {
+      "stt": "33",
+      "lop": "12A08",
+      "name": "Chung Nguyễn Hồng Phương"
+    },
+    {
+      "stt": "34",
+      "lop": "12A08",
+      "name": "Dương Xuân Hoàng Quân"
+    },
+    {
+      "stt": "35",
+      "lop": "12A08",
+      "name": "Trương Bùi Giàu Sang"
+    },
+    {
+      "stt": "36",
+      "lop": "12A08",
+      "name": "Nguyễn Thị Thanh Tâm"
+    },
+    {
+      "stt": "37",
+      "lop": "12A08",
+      "name": "Phan Thị Thanh Tâm"
+    },
+    {
+      "stt": "38",
+      "lop": "12A08",
+      "name": "Lê Hoàng Thi Thơ"
+    },
+    {
+      "stt": "39",
+      "lop": "12A08",
+      "name": "Nguyễn Trần Vĩnh Thụy"
+    },
+    {
+      "stt": "40",
+      "lop": "12A08",
+      "name": "Nguyễn Ngọc Minh Thư"
+    },
+    {
+      "stt": "41",
+      "lop": "12A08",
+      "name": "Lê Nguyễn Minh Thương"
+    },
+    {
+      "stt": "42",
+      "lop": "12A08",
+      "name": "Lê Nguyễn Hoàng Thy"
+    },
+    {
+      "stt": "43",
+      "lop": "12A08",
+      "name": "Lê Vũ Đức Tiến"
+    },
+    {
+      "stt": "44",
+      "lop": "12A08",
+      "name": "Nguyễn Thiện Toàn"
+    },
+    {
+      "stt": "45",
+      "lop": "12A08",
+      "name": "Đỗ Võ Minh Tới"
+    },
+    {
+      "stt": "46",
+      "lop": "12A08",
+      "name": "Nguyễn Ngọc Quỳnh Trâm"
+    },
+    {
+      "stt": "47",
+      "lop": "12A08",
+      "name": "Bùi Quốc Trung"
+    },
+    {
+      "stt": "48",
+      "lop": "12A08",
+      "name": "Vũ Minh Thanh Tùng"
+    },
+    {
+      "stt": "49",
+      "lop": "12A08",
+      "name": "Phan Quang Vinh"
+    },
+    {
+      "stt": "50",
+      "lop": "12A08",
+      "name": "Lê Ngọc Tường Vy"
+    },
+    {
+      "stt": "51",
+      "lop": "12A08",
+      "name": "Trần Nguyễn Tường Vy"
+    },
+    {
+      "stt": "52",
+      "lop": "12A08",
+      "name": "Lê Thị Qúy Vy"
+    }
+  ],
+  "12A13": [
+    {
+      "stt": "1",
+      "lop": "12A13",
+      "name": "Đặng Hà Anh"
+    },
+    {
+      "stt": "2",
+      "lop": "12A13",
+      "name": "Đặng Hải Anh"
+    },
+    {
+      "stt": "3",
+      "lop": "12A13",
+      "name": "Mai Phương Anh"
+    },
+    {
+      "stt": "4",
+      "lop": "12A13",
+      "name": "Lê Tuấn Anh"
+    },
+    {
+      "stt": "5",
+      "lop": "12A13",
+      "name": "Lê Tùng Anh"
+    },
+    {
+      "stt": "6",
+      "lop": "12A13",
+      "name": "Nguyễn Hoàng Bách"
+    },
+    {
+      "stt": "7",
+      "lop": "12A13",
+      "name": "Huỳnh Phúc Gia Bảo"
+    },
+    {
+      "stt": "8",
+      "lop": "12A13",
+      "name": "Nguyễn Quốc Bảo"
+    },
+    {
+      "stt": "9",
+      "lop": "12A13",
+      "name": "Nhữ Đình Quốc Bình"
+    },
+    {
+      "stt": "10",
+      "lop": "12A13",
+      "name": "Trần Ngọc Thùy Dương"
+    },
+    {
+      "stt": "11",
+      "lop": "12A13",
+      "name": "Nguyễn Hải Đăng"
+    },
+    {
+      "stt": "12",
+      "lop": "12A13",
+      "name": "Trần Trung Hiếu"
+    },
+    {
+      "stt": "13",
+      "lop": "12A13",
+      "name": "Lê Gia Huy"
+    },
+    {
+      "stt": "14",
+      "lop": "12A13",
+      "name": "Đào Hoàng Gia Huy"
+    },
+    {
+      "stt": "15",
+      "lop": "12A13",
+      "name": "Lê Phạm Minh Huy"
+    },
+    {
+      "stt": "16",
+      "lop": "12A13",
+      "name": "Huỳnh Tuấn Hưng"
+    },
+    {
+      "stt": "17",
+      "lop": "12A13",
+      "name": "Phạm Gia Khang"
+    },
+    {
+      "stt": "18",
+      "lop": "12A13",
+      "name": "Nguyễn Trần Hoàng Khang"
+    },
+    {
+      "stt": "19",
+      "lop": "12A13",
+      "name": "Trần Ngô Tuấn Khoa"
+    },
+    {
+      "stt": "20",
+      "lop": "12A13",
+      "name": "Trần Thiện Khoa"
+    },
+    {
+      "stt": "21",
+      "lop": "12A13",
+      "name": "Nguyễn Lâm Khương"
+    },
+    {
+      "stt": "22",
+      "lop": "12A13",
+      "name": "Nguyễn Phan Trung Kiên"
+    },
+    {
+      "stt": "23",
+      "lop": "12A13",
+      "name": "Nguyễn Ngọc Hải Lam"
+    },
+    {
+      "stt": "24",
+      "lop": "12A13",
+      "name": "Nguyễn Trắc Gia Mẫn"
+    },
+    {
+      "stt": "25",
+      "lop": "12A13",
+      "name": "Đoàn Anh Minh"
+    },
+    {
+      "stt": "26",
+      "lop": "12A13",
+      "name": "Đoàn Hoàng Minh"
+    },
+    {
+      "stt": "27",
+      "lop": "12A13",
+      "name": "Hoàng Thiên Minh"
+    },
+    {
+      "stt": "28",
+      "lop": "12A13",
+      "name": "Huỳnh Trần Anh Minh"
+    },
+    {
+      "stt": "29",
+      "lop": "12A13",
+      "name": "Nguyễn Lê Phương Nam"
+    },
+    {
+      "stt": "30",
+      "lop": "12A13",
+      "name": "Lê Nguyễn Quốc Nam"
+    },
+    {
+      "stt": "31",
+      "lop": "12A13",
+      "name": "Nguyễn Đoàn Khánh Ngọc"
+    },
+    {
+      "stt": "32",
+      "lop": "12A13",
+      "name": "Nguyễn Hữu Phúc"
+    },
+    {
+      "stt": "33",
+      "lop": "12A13",
+      "name": "Nguyễn Minh Quân"
+    },
+    {
+      "stt": "34",
+      "lop": "12A13",
+      "name": "Hoàng Vương Quân"
+    },
+    {
+      "stt": "35",
+      "lop": "12A13",
+      "name": "Nguyễn Trường Sơn"
+    },
+    {
+      "stt": "36",
+      "lop": "12A13",
+      "name": "Lê Nguyên Thịnh"
+    },
+    {
+      "stt": "37",
+      "lop": "12A13",
+      "name": "Lại Thái Thịnh"
+    },
+    {
+      "stt": "38",
+      "lop": "12A13",
+      "name": "Hà Minh Thư"
+    },
+    {
+      "stt": "39",
+      "lop": "12A13",
+      "name": "Nguyễn Ngọc Minh Thư"
+    },
+    {
+      "stt": "40",
+      "lop": "12A13",
+      "name": "Trần Nhật Trường"
+    },
+    {
+      "stt": "41",
+      "lop": "12A13",
+      "name": "Nguyễn Ngọc Anh Tuấn"
+    },
+    {
+      "stt": "42",
+      "lop": "12A13",
+      "name": "Nguyễn Ngọc Phương Vi"
+    },
+    {
+      "stt": "43",
+      "lop": "12A13",
+      "name": "Võ Quốc Vinh"
+    },
+    {
+      "stt": "44",
+      "lop": "12A13",
+      "name": "Nguyễn Thành Vinh"
+    },
+    {
+      "stt": "45",
+      "lop": "12A13",
+      "name": "Phan Ngọc Phương Vy"
+    },
+    {
+      "stt": "46",
+      "lop": "12A13",
+      "name": "Nguyễn Vũ Lan Vy"
+    }
+  ],
+  "12A21": [
+    {
+      "stt": "1",
+      "lop": "12A21",
+      "name": "Lâm Tuyết An"
+    },
+    {
+      "stt": "2",
+      "lop": "12A21",
+      "name": "Lê Bá Trâm Anh"
+    },
+    {
+      "stt": "3",
+      "lop": "12A21",
+      "name": "Nguyễn Ngọc Vy Anh"
+    },
+    {
+      "stt": "4",
+      "lop": "12A21",
+      "name": "Phan Vân Anh"
+    },
+    {
+      "stt": "5",
+      "lop": "12A21",
+      "name": "Nguyễn Thị Ngọc Ánh"
+    },
+    {
+      "stt": "6",
+      "lop": "12A21",
+      "name": "Nguyễn Thị Thanh Bình"
+    },
+    {
+      "stt": "7",
+      "lop": "12A21",
+      "name": "Nguyễn Hoàng Mỹ Diệu"
+    },
+    {
+      "stt": "8",
+      "lop": "12A21",
+      "name": "Lai Vũ Minh Duy"
+    },
+    {
+      "stt": "9",
+      "lop": "12A21",
+      "name": "Trần Nguyễn Ngân Hà"
+    },
+    {
+      "stt": "10",
+      "lop": "12A21",
+      "name": "Hà Thanh Hà"
+    },
+    {
+      "stt": "11",
+      "lop": "12A21",
+      "name": "Trần Thị Thu Hà"
+    },
+    {
+      "stt": "12",
+      "lop": "12A21",
+      "name": "Đinh Nguyễn Quang Hải"
+    },
+    {
+      "stt": "13",
+      "lop": "12A21",
+      "name": "Lâm Gia Hân"
+    },
+    {
+      "stt": "14",
+      "lop": "12A21",
+      "name": "Nguyễn Ngọc Gia Hân"
+    },
+    {
+      "stt": "15",
+      "lop": "12A21",
+      "name": "Nguyễn Hà Diệu Hiền"
+    },
+    {
+      "stt": "16",
+      "lop": "12A21",
+      "name": "Huỳnh Xuân Hồng"
+    },
+    {
+      "stt": "17",
+      "lop": "12A21",
+      "name": "Lê Hùng Huy"
+    },
+    {
+      "stt": "18",
+      "lop": "12A21",
+      "name": "Huỳnh An Khang"
+    },
+    {
+      "stt": "19",
+      "lop": "12A21",
+      "name": "Nguyễn Nam Khánh"
+    },
+    {
+      "stt": "20",
+      "lop": "12A21",
+      "name": "Phùng Anh Khoa"
+    },
+    {
+      "stt": "21",
+      "lop": "12A21",
+      "name": "Võ Đăng Khôi"
+    },
+    {
+      "stt": "22",
+      "lop": "12A21",
+      "name": "Đỗ Huỳnh Đăng Khôi"
+    },
+    {
+      "stt": "23",
+      "lop": "12A21",
+      "name": "Phạm Thị Thiên Kim"
+    },
+    {
+      "stt": "24",
+      "lop": "12A21",
+      "name": "Huỳnh Hải Lam"
+    },
+    {
+      "stt": "25",
+      "lop": "12A21",
+      "name": "Ngô Đinh Nhật Lan"
+    },
+    {
+      "stt": "26",
+      "lop": "12A21",
+      "name": "Nguyễn Hoàng Lân"
+    },
+    {
+      "stt": "27",
+      "lop": "12A21",
+      "name": "Trần Khánh Linh"
+    },
+    {
+      "stt": "28",
+      "lop": "12A21",
+      "name": "Lê Nguyễn Kim Lộc"
+    },
+    {
+      "stt": "29",
+      "lop": "12A21",
+      "name": "Nguyễn Thành Lộc"
+    },
+    {
+      "stt": "30",
+      "lop": "12A21",
+      "name": "Nguyễn Dương Minh"
+    },
+    {
+      "stt": "31",
+      "lop": "12A21",
+      "name": "Hoàng Lê Hồng Minh"
+    },
+    {
+      "stt": "32",
+      "lop": "12A21",
+      "name": "Tuấn Nguyên Nhật Minh"
+    },
+    {
+      "stt": "33",
+      "lop": "12A21",
+      "name": "Nguyễn Trần Nhật Minh"
+    },
+    {
+      "stt": "34",
+      "lop": "12A21",
+      "name": "Đinh Thảo My"
+    },
+    {
+      "stt": "35",
+      "lop": "12A21",
+      "name": "Bùi Nhất Nam"
+    },
+    {
+      "stt": "36",
+      "lop": "12A21",
+      "name": "Trang Hà Thanh Ngân"
+    },
+    {
+      "stt": "37",
+      "lop": "12A21",
+      "name": "Trần Khánh Ngọc"
+    },
+    {
+      "stt": "38",
+      "lop": "12A21",
+      "name": "Trần Ngọc Thảo Nhi"
+    },
+    {
+      "stt": "39",
+      "lop": "12A21",
+      "name": "Trần Ngọc Yến Nhi"
+    },
+    {
+      "stt": "40",
+      "lop": "12A21",
+      "name": "Khổng Vũ Quỳnh Như"
+    },
+    {
+      "stt": "41",
+      "lop": "12A21",
+      "name": "Bùi Đặng Trúc Phương"
+    },
+    {
+      "stt": "42",
+      "lop": "12A21",
+      "name": "Vương Đình Quốc Thái"
+    },
+    {
+      "stt": "43",
+      "lop": "12A21",
+      "name": "Phạm Lan Thảo"
+    },
+    {
+      "stt": "44",
+      "lop": "12A21",
+      "name": "Huỳnh Thị Xuân Thảo"
+    },
+    {
+      "stt": "45",
+      "lop": "12A21",
+      "name": "Vũ Lê Bảo Trân"
+    },
+    {
+      "stt": "46",
+      "lop": "12A21",
+      "name": "Bùi Ngọc Bảo Trân"
+    },
+    {
+      "stt": "47",
+      "lop": "12A21",
+      "name": "Võ Phạm Khánh Trình"
+    },
+    {
+      "stt": "48",
+      "lop": "12A21",
+      "name": "Phạm Trần Mỹ Trúc"
+    },
+    {
+      "stt": "49",
+      "lop": "12A21",
+      "name": "Nguyễn Ngọc Cẩm Tú"
+    },
+    {
+      "stt": "50",
+      "lop": "12A21",
+      "name": "Lê Phan Thanh Vân"
+    },
+    {
+      "stt": "51",
+      "lop": "12A21",
+      "name": "Nguyễn Thụy Tường Vy"
+    }
+  ]
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderRubric("12");
+  taiDanhSachHocSinh();
+});
+
+function taiDanhSachHocSinh() {
+  const statusEl = document.getElementById('loading-status');
+
+  if (!SCRIPT_URL || SCRIPT_URL.includes("DAN_LINK_WEB_APP") || !SCRIPT_URL.startsWith("http")) {
+    statusEl.className = "alert alert-info";
+    statusEl.innerHTML = "Đang sử dụng danh sách 6 lớp học từ sổ điểm năm học 2026-2027.";
+    doDuLieuLop();
+    return;
+  }
+
+  fetch(SCRIPT_URL)
+    .then(res => res.json())
+    .then(res => {
+      if (res.status === 'success' && res.data && Object.keys(res.data).length > 0) {
+        danhSachLopHS = res.data;
+        statusEl.style.display = 'none';
+      } else {
+        statusEl.className = "alert alert-info";
+        statusEl.innerHTML = "Hệ thống đang sử dụng danh sách 288 học sinh từ 6 lớp đã đồng bộ.";
+      }
+      doDuLieuLop();
+    })
+    .catch(err => {
+      statusEl.className = "alert alert-info";
+      statusEl.innerHTML = "Đang sử dụng danh sách học sinh đã đồng bộ từ sổ điểm.";
+      doDuLieuLop();
+    });
+}
+
+function doDuLieuLop() {
+  const selLop = document.getElementById('select-lop');
+  selLop.innerHTML = '<option value="">-- Chọn lớp học --</option>';
+
+  const filteredClasses = Object.keys(danhSachLopHS).filter(lop => lop.startsWith(currentKhoi)).sort();
+
+  filteredClasses.forEach(lop => {
+    selLop.innerHTML += '<option value="' + lop + '">' + lop + '</option>';
+  });
+
+  capNhatDanhSachHS();
+}
+
+function capNhatDanhSachHS() {
+  const lop = document.getElementById('select-lop').value;
+  const selTacGia = document.getElementById('select-tacgia');
+  const selNguoiCham = document.getElementById('select-nguoicham');
+
+  selTacGia.innerHTML = '<option value="">-- Chọn STT & Tác giả bài viết --</option>';
+  selNguoiCham.innerHTML = '<option value="">-- Chọn STT & Tên của bạn --</option>';
+
+  if (lop && danhSachLopHS[lop]) {
+    danhSachLopHS[lop].forEach(hs => {
+      const sttFormatted = hs.stt ? String(hs.stt).padStart(2, '0') + '. ' : '';
+      const label = sttFormatted + hs.name;
+      const val = hs.stt + '|' + hs.name;
+
+      selTacGia.innerHTML += '<option value="' + val + '">' + label + '</option>';
+      selNguoiCham.innerHTML += '<option value="' + val + '">' + label + '</option>';
+    });
+  }
+
+  kiemTraTrungTen();
+}
+
+function kiemTraTrungTen() {
+  const tg = document.getElementById('select-tacgia').value;
+  const nc = document.getElementById('select-nguoicham').value;
+  const warn = document.getElementById('warn-trung');
+
+  if (tg && nc && tg === nc) {
+    warn.style.display = 'block';
+  } else {
+    warn.style.display = 'none';
+  }
+}
+
+function chonKhoi(khoi) {
+  currentKhoi = khoi;
+  document.getElementById('tab-khoi-12').classList.toggle('active', khoi === '12');
+  document.getElementById('tab-khoi-10').classList.toggle('active', khoi === '10');
+
+  scores = {};
+  tinhDiem();
+  renderRubric(khoi);
+  doDuLieuLop();
+}
+
+function renderRubric(khoi) {
+  const data = RUBRIC_DATA[khoi];
+  document.getElementById('topic-subtitle').innerText = data.subtitle;
+
+  const container = document.getElementById('rubric-container');
+  let html = '<div class="card"><div class="card-title">' +
+    '<svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>' +
+    'I. Bảng kiểm đánh giá chi tiết từng yêu cầu (Thang điểm 1 – 10)' +
+  '</div>';
+
+  let currentGroup = 0;
+
+  data.sections.forEach(sec => {
+    if (sec.group !== currentGroup) {
+      currentGroup = sec.group;
+      const title = currentGroup === 1 ? data.nhom1Title : data.nhom2Title;
+      const note = currentGroup === 1 ? data.nhom1Note : data.nhom2Note;
+      html += '<div class="group-banner">' +
+        '<div>' + title + '</div>' +
+        '<span class="group-badge">' + note + '</span>' +
+      '</div>';
+    }
+
+    html += '<div class="section-title">▸ ' + sec.title + '</div>';
+
+    sec.items.forEach(item => {
+      let buttonsHtml = '';
+      for (let i = 1; i <= 10; i++) {
+        buttonsHtml += '<button type="button" class="score-btn" id="btn-' + item.id + '-' + i + '" onclick="chonDiem(\'' + item.id + '\', ' + i + ')">' + i + '</button>';
+      }
+
+      html += '<div class="criterion-item" id="box-' + item.id + '">' +
+        '<div class="criterion-header">' +
+          '<div class="criterion-text">' +
+            '<span class="criterion-code">Tiêu chí ' + item.id + ':</span> ' + item.text +
+          '</div>' +
+          '<span class="criterion-badge" id="badge-' + item.id + '">Chưa chấm</span>' +
+        '</div>' +
+        '<div class="score-grid">' + buttonsHtml + '</div>' +
+      '</div>';
+    });
+  });
+
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function chonDiem(id, val) {
+  scores[id] = val;
+
+  for (let i = 1; i <= 10; i++) {
+    const btn = document.getElementById('btn-' + id + '-' + i);
+    if (btn) btn.classList.toggle('selected', i === val);
+  }
+
+  const box = document.getElementById('box-' + id);
+  if (box) box.classList.add('scored');
+
+  const badge = document.getElementById('badge-' + id);
+  if (badge) badge.innerText = val + ' / 10 điểm';
+
+  tinhDiem();
+}
+
+function tinhDiem() {
+  const nhom1Keys = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2"];
+  const nhom2Keys = ["6.1", "6.2", "6.3", "7.1", "7.2"];
+
+  let sum1 = 0, sum2 = 0;
+  nhom1Keys.forEach(k => { if (scores[k]) sum1 += scores[k]; });
+  nhom2Keys.forEach(k => { if (scores[k]) sum2 += scores[k]; });
+
+  const diemNhom1 = (sum1 / 20).toFixed(2);
+  const diemNhom2 = (sum2 / 10).toFixed(2);
+  const tongDiem = (parseFloat(diemNhom1) + parseFloat(diemNhom2)).toFixed(2);
+
+  document.getElementById('lbl-nhom1').innerText = diemNhom1;
+  document.getElementById('lbl-nhom2').innerText = diemNhom2;
+  document.getElementById('lbl-tong').innerText = tongDiem;
+
+  const countScored = Object.keys(scores).length;
+  document.getElementById('lbl-tiendo').innerText = 'Đã chấm: ' + countScored + ' / 15 tiêu chí';
+
+  return { diemNhom1, diemNhom2, tongDiem, countScored };
+}
+
+function guiKetQua() {
+  const lop = document.getElementById('select-lop').value;
+  const rawTacGia = document.getElementById('select-tacgia').value;
+  const rawNguoiCham = document.getElementById('select-nguoicham').value;
+  const diemSang = document.getElementById('txt-diemsang').value.trim();
+  const canCaiThien = document.getElementById('txt-caithien').value.trim();
+  const phanLamTotNhat = document.getElementById('txt-lamtot').value.trim();
+  const baiHocRutRa = document.getElementById('txt-baihoc').value.trim();
+
+  if (!lop || !rawTacGia || !rawNguoiCham) {
+    alert("Vui lòng chọn đầy đủ: Lớp học, Tác giả bài viết và Bạn đánh giá chéo!");
+    return;
+  }
+
+  if (rawTacGia === rawNguoiCham) {
+    alert("Tác giả bài viết và Bạn đánh giá chéo không được trùng nhau!");
+    return;
+  }
+
+  const { diemNhom1, diemNhom2, tongDiem, countScored } = tinhDiem();
+  if (countScored < 15) {
+    alert('Em mới chấm ' + countScored + '/15 tiêu chí. Vui lòng chấm đủ toàn bộ 15 tiêu chí trước khi gửi!');
+    const allKeys = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2", "6.3", "7.1", "7.2"];
+    const firstMissing = allKeys.find(k => !scores[k]);
+    if (firstMissing) {
+      const el = document.getElementById('box-' + firstMissing);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    return;
+  }
+
+  if (!diemSang || !canCaiThien || !phanLamTotNhat || !baiHocRutRa) {
+    alert("Vui lòng điền đầy đủ cả 4 mục Phản hồi rút kinh nghiệm & Củng cố kiểu bài ở phần II!");
+    return;
+  }
+
+  const [sttTacGia, tacGia] = rawTacGia.split('|');
+  const [sttNguoiCham, nguoiCham] = rawNguoiCham.split('|');
+
+  const payload = {
+    khoi: currentKhoi,
+    lop: lop,
+    sttTacGia: sttTacGia,
+    tacGia: tacGia,
+    sttNguoiCham: sttNguoiCham,
+    nguoiCham: nguoiCham,
+    scores: scores,
+    diemNhom1: diemNhom1,
+    diemNhom2: diemNhom2,
+    tongDiem: tongDiem,
+    diemSang: diemSang,
+    canCaiThien: canCaiThien,
+    phanLamTotNhat: phanLamTotNhat,
+    baiHocRutRa: baiHocRutRa
+  };
+
+  const btn = document.getElementById('btn-submit');
+  btn.disabled = true;
+  btn.innerText = "Đang gửi...";
+
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    body: JSON.stringify(payload)
+  })
+  .then(res => res.json())
+  .then(res => {
+    if (res.status === 'success') {
+      hienThiXacNhan(payload, false);
+    } else {
+      alert("Lỗi khi lưu dữ liệu vào Google Sheets: " + res.message);
+      btn.disabled = false;
+      btn.innerText = "Gửi kết quả";
+    }
+  })
+  .catch(err => {
+    alert("Lỗi kết nối mạng: " + err.message + ". Vui lòng thử bấm Gửi lại!");
+    btn.disabled = false;
+    btn.innerText = "Gửi kết quả";
+  });
+}
+
+function hienThiXacNhan(data, isMock) {
+  document.getElementById('main-form').style.display = 'none';
+  document.getElementById('bottom-bar').style.display = 'none';
+  document.getElementById('success-screen').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  const now = new Date();
+  const timeStr = now.toLocaleDateString('vi-VN') + ' ' + now.toLocaleTimeString('vi-VN');
+
+  const receiptHtml = 
+    '<div class="receipt-row">' +
+      '<span class="label">Thời gian ghi nhận:</span>' +
+      '<span class="value">' + timeStr + '</span>' +
+    '</div>' +
+    '<div class="receipt-row">' +
+      '<span class="label">Khối / Lớp:</span>' +
+      '<span class="value">Ngữ văn ' + data.khoi + ' – Lớp ' + data.lop + '</span>' +
+    '</div>' +
+    '<div class="receipt-row">' +
+      '<span class="label">Tác giả bài viết:</span>' +
+      '<span class="value">STT ' + String(data.sttTacGia).padStart(2, '0') + ' – ' + data.tacGia + '</span>' +
+    '</div>' +
+    '<div class="receipt-row">' +
+      '<span class="label">Bạn đánh giá chéo:</span>' +
+      '<span class="value">STT ' + String(data.sttNguoiCham).padStart(2, '0') + ' – ' + data.nguoiCham + '</span>' +
+    '</div>' +
+    '<div class="receipt-row">' +
+      '<span class="label">Điểm Nhóm 1 (Cấu trúc bài):</span>' +
+      '<span class="value">' + data.diemNhom1 + ' / 5,00 điểm</span>' +
+    '</div>' +
+    '<div class="receipt-row">' +
+      '<span class="label">Điểm Nhóm 2 (Kĩ năng & Chữ viết):</span>' +
+      '<span class="value">' + data.diemNhom2 + ' / 5,00 điểm</span>' +
+    '</div>' +
+    '<div class="receipt-row" style="background:#fef2f2; padding:8px 6px; border-radius:6px; margin-top:6px;">' +
+      '<span class="label" style="font-weight:700; color:#991b1b;">TỔNG ĐIỂM CHUNG CUỘC:</span>' +
+      '<span class="value total-highlight">' + data.tongDiem + ' / 10,00</span>' +
+    '</div>';
+
+  document.getElementById('receipt-details').innerHTML = receiptHtml;
+}
+</script>
+</body>
+</html>
