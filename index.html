@@ -179,6 +179,8 @@
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
       padding: 14px;
+      display: flex;
+      flex-direction: column;
     }
 
     .subcard-title {
@@ -186,6 +188,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .role-badge {
@@ -205,6 +209,15 @@
     .role-reviewer {
       background: #ccfbf1;
       color: #0f766e;
+    }
+
+    .reviewer-count-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: var(--text-sub);
+      padding: 2px 8px;
+      border-radius: 9999px;
     }
 
     .form-group {
@@ -255,6 +268,67 @@
       font-weight: normal;
       color: var(--text-main);
       background: #ffffff;
+    }
+
+    /* REVIEWER CHIPS (THẺ HỌC SINH ĐƯỢC CHỌN) */
+    .reviewer-chips-box {
+      margin-top: 10px;
+      padding: 8px;
+      background: #ffffff;
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-md);
+      min-height: 48px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .empty-reviewer-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 4px 6px;
+    }
+
+    .reviewer-chip {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      padding: 5px 10px;
+      border-radius: 9999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      animation: chipFadeIn 0.2s ease;
+    }
+
+    @keyframes chipFadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .reviewer-chip-remove {
+      background: transparent;
+      border: none;
+      color: #0284c7;
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+      font-weight: bold;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reviewer-chip-remove:hover {
+      color: var(--danger);
+      background: #fee2e2;
     }
 
     textarea {
@@ -634,10 +708,11 @@
         </div>
       </div>
 
-      <!-- CỘT 2: BẠN ĐÁNH GIÁ CHÉO (NGƯỜI CHẤM) -->
+      <!-- CỘT 2: BẠN ĐÁNH GIÁ CHÉO (CHO PHÉP CHỌN NHIỀU BẠN) -->
       <div class="subcard-role">
         <div class="subcard-title">
           <span class="role-badge role-reviewer">2. Bạn đánh giá chéo</span>
+          <span class="reviewer-count-badge" id="lbl-so-nguoi-cham">Đã chọn: 0 bạn</span>
         </div>
         <div class="form-group">
           <label for="select-lop-nguoicham">Lọc theo lớp của bạn:</label>
@@ -646,16 +721,21 @@
           </select>
         </div>
         <div class="form-group">
-          <label for="select-nguoicham">Tên của bạn (Người chấm): <span class="req">*</span></label>
-          <select id="select-nguoicham" onchange="kiemTraTrungTen()">
-            <option value="">-- Chọn STT & Tên của bạn --</option>
+          <label for="select-nguoicham">Thêm bạn đánh giá vào nhóm: <span class="req">*</span></label>
+          <select id="select-nguoicham" onchange="themNguoiCham()">
+            <option value="">+ Bấm để chọn thêm học sinh...</option>
           </select>
+        </div>
+        <!-- KHUNG HIỂN THỊ CÁC BẠN ĐÃ ĐƯỢC CHỌN -->
+        <label style="font-size:0.8rem; color:var(--text-muted); margin-top:6px;">Danh sách người chấm trong nhóm:</label>
+        <div class="reviewer-chips-box" id="reviewer-chips-container">
+          <span class="empty-reviewer-note">Chưa chọn bạn nào. Vui lòng bấm vào ô chọn ở trên để thêm người chấm.</span>
         </div>
       </div>
     </div>
 
     <div id="warn-trung" class="alert alert-warn" style="display:none; margin-top:14px;">
-      <strong>Lưu ý:</strong> Tác giả bài viết và Bạn đánh giá chéo không được là cùng một học sinh!
+      <strong>Lưu ý:</strong> Tác giả bài viết không được tự chấm bài của chính mình! Hãy xóa tên tác giả khỏi nhóm đánh giá chéo.
     </div>
   </section>
 
@@ -2334,6 +2414,7 @@ let danhSachLopHS = {
     }
   ]
 };
+let danhSachNguoiCham = []; // Danh sách các bạn đánh giá chéo đã chọn [{ lop, stt, name }]
 
 window.addEventListener('DOMContentLoaded', () => {
   renderRubric("12");
@@ -2409,7 +2490,7 @@ function capNhatDanhSachNguoiCham() {
   const lopLoc = document.getElementById('select-lop-nguoicham').value;
   const selNguoiCham = document.getElementById('select-nguoicham');
 
-  selNguoiCham.innerHTML = '<option value="">-- Chọn STT & Tên của bạn --</option>';
+  selNguoiCham.innerHTML = '<option value="">+ Bấm để chọn thêm học sinh...</option>';
 
   const filteredClasses = Object.keys(danhSachLopHS).filter(lop => lop.startsWith(currentKhoi)).sort();
 
@@ -2418,10 +2499,13 @@ function capNhatDanhSachNguoiCham() {
       let groupHtml = '<optgroup label="Lớp ' + lop + '">';
       if (danhSachLopHS[lop]) {
         danhSachLopHS[lop].forEach(hs => {
-          const sttFormatted = hs.stt ? String(hs.stt).padStart(2, '0') + '. ' : '';
-          const label = '[' + lop + '] ' + sttFormatted + hs.name;
-          const val = lop + '|' + hs.stt + '|' + hs.name;
-          groupHtml += '<option value="' + val + '">' + label + '</option>';
+          const isAdded = danhSachNguoiCham.some(r => r.lop === lop && r.stt === String(hs.stt));
+          if (!isAdded) {
+            const sttFormatted = hs.stt ? String(hs.stt).padStart(2, '0') + '. ' : '';
+            const label = '[' + lop + '] ' + sttFormatted + hs.name;
+            const val = lop + '|' + hs.stt + '|' + hs.name;
+            groupHtml += '<option value="' + val + '">' + label + '</option>';
+          }
         });
       }
       groupHtml += '</optgroup>';
@@ -2429,23 +2513,92 @@ function capNhatDanhSachNguoiCham() {
     });
   } else if (danhSachLopHS[lopLoc]) {
     danhSachLopHS[lopLoc].forEach(hs => {
-      const sttFormatted = hs.stt ? String(hs.stt).padStart(2, '0') + '. ' : '';
-      const label = sttFormatted + hs.name;
-      const val = lopLoc + '|' + hs.stt + '|' + hs.name;
-      selNguoiCham.innerHTML += '<option value="' + val + '">' + label + '</option>';
+      const isAdded = danhSachNguoiCham.some(r => r.lop === lopLoc && r.stt === String(hs.stt));
+      if (!isAdded) {
+        const sttFormatted = hs.stt ? String(hs.stt).padStart(2, '0') + '. ' : '';
+        const label = sttFormatted + hs.name;
+        const val = lopLoc + '|' + hs.stt + '|' + hs.name;
+        selNguoiCham.innerHTML += '<option value="' + val + '">' + label + '</option>';
+      }
     });
   }
+}
 
+// Thêm một bạn vào nhóm người đánh giá chéo
+function themNguoiCham() {
+  const sel = document.getElementById('select-nguoicham');
+  const val = sel.value;
+  if (!val) return;
+
+  const [lop, stt, name] = val.split('|');
+
+  // Kiểm tra trùng với tác giả bài viết
+  const rawTacGia = document.getElementById('select-tacgia').value;
+  if (rawTacGia) {
+    const [lopTG, sttTG] = rawTacGia.split('|');
+    if (lopTG === lop && sttTG === stt) {
+      alert("Học sinh này là tác giả của bài viết, không thể thêm vào nhóm đánh giá!");
+      sel.value = "";
+      return;
+    }
+  }
+
+  // Kiểm tra đã có trong danh sách chưa
+  const alreadyExists = danhSachNguoiCham.some(r => r.lop === lop && r.stt === stt);
+  if (alreadyExists) {
+    alert("Bạn " + name + " đã có trong danh sách người chấm rồi!");
+    sel.value = "";
+    return;
+  }
+
+  danhSachNguoiCham.push({ lop: lop, stt: stt, name: name });
+  sel.value = ""; // Reset dropdown để chọn tiếp bạn khác
+
+  capNhatGiaoDienNguoiCham();
+  capNhatDanhSachNguoiCham(); // Cập nhật lại dropdown loại trừ bạn đã chọn
   kiemTraTrungTen();
+}
+
+// Xóa một bạn khỏi nhóm người đánh giá chéo
+function xoaNguoiCham(index) {
+  danhSachNguoiCham.splice(index, 1);
+  capNhatGiaoDienNguoiCham();
+  capNhatDanhSachNguoiCham();
+  kiemTraTrungTen();
+}
+
+// Render các thẻ chip học sinh đã chọn
+function capNhatGiaoDienNguoiCham() {
+  const container = document.getElementById('reviewer-chips-container');
+  const countBadge = document.getElementById('lbl-so-nguoi-cham');
+
+  countBadge.innerText = 'Đã chọn: ' + danhSachNguoiCham.length + ' bạn';
+
+  if (danhSachNguoiCham.length === 0) {
+    container.innerHTML = '<span class="empty-reviewer-note">Chưa chọn bạn nào. Vui lòng bấm vào ô chọn ở trên để thêm người chấm.</span>';
+    return;
+  }
+
+  let html = '';
+  danhSachNguoiCham.forEach((hs, idx) => {
+    const sttFormatted = hs.stt ? String(hs.stt).padStart(2, '0') + '. ' : '';
+    html += '<div class="reviewer-chip">' +
+      '<span>[' + hs.lop + '] ' + sttFormatted + hs.name + '</span>' +
+      '<button type="button" class="reviewer-chip-remove" onclick="xoaNguoiCham(' + idx + ')" title="Xóa bạn này">×</button>' +
+    '</div>';
+  });
+
+  container.innerHTML = html;
 }
 
 function kiemTraTrungTen() {
   const rawTacGia = document.getElementById('select-tacgia').value;
-  const rawNguoiCham = document.getElementById('select-nguoicham').value;
   const warn = document.getElementById('warn-trung');
 
-  if (rawTacGia && rawNguoiCham && rawTacGia === rawNguoiCham) {
-    warn.style.display = 'block';
+  if (rawTacGia && danhSachNguoiCham.length > 0) {
+    const [lopTG, sttTG] = rawTacGia.split('|');
+    const hasConflict = danhSachNguoiCham.some(r => r.lop === lopTG && r.stt === sttTG);
+    warn.style.display = hasConflict ? 'block' : 'none';
   } else {
     warn.style.display = 'none';
   }
@@ -2457,6 +2610,8 @@ function chonKhoi(khoi) {
   document.getElementById('tab-khoi-10').classList.toggle('active', khoi === '10');
 
   scores = {};
+  danhSachNguoiCham = [];
+  capNhatGiaoDienNguoiCham();
   tinhDiem();
   renderRubric(khoi);
   khoiTaoSelectors();
@@ -2550,19 +2705,27 @@ function tinhDiem() {
 
 function guiKetQua() {
   const rawTacGia = document.getElementById('select-tacgia').value;
-  const rawNguoiCham = document.getElementById('select-nguoicham').value;
   const diemSang = document.getElementById('txt-diemsang').value.trim();
   const canCaiThien = document.getElementById('txt-caithien').value.trim();
   const phanLamTotNhat = document.getElementById('txt-lamtot').value.trim();
   const baiHocRutRa = document.getElementById('txt-baihoc').value.trim();
 
-  if (!rawTacGia || !rawNguoiCham) {
-    alert("Vui lòng chọn đầy đủ: Tác giả bài viết và Bạn đánh giá chéo!");
+  if (!rawTacGia) {
+    alert("Vui lòng chọn Tác giả bài viết được chấm!");
     return;
   }
 
-  if (rawTacGia === rawNguoiCham) {
-    alert("Tác giả bài viết và Bạn đánh giá chéo không được là cùng một học sinh!");
+  if (danhSachNguoiCham.length === 0) {
+    alert("Vui lòng chọn ít nhất 1 bạn trong mục Bạn đánh giá chéo!");
+    return;
+  }
+
+  const [lopTG, sttTG, tenTG] = rawTacGia.split('|');
+
+  // Kiểm tra không cho tác giả tự chấm
+  const hasConflict = danhSachNguoiCham.some(r => r.lop === lopTG && r.stt === sttTG);
+  if (hasConflict) {
+    alert("Tác giả bài viết không thể tự chấm bài của chính mình! Vui lòng xóa tên tác giả khỏi nhóm đánh giá.");
     return;
   }
 
@@ -2583,17 +2746,20 @@ function guiKetQua() {
     return;
   }
 
-  const [lopTG, sttTG, tenTG] = rawTacGia.split('|');
-  const [lopNC, sttNC, tenNC] = rawNguoiCham.split('|');
+  // Ghép chuỗi danh sách STT và tên người chấm
+  const sttNguoiChamStr = danhSachNguoiCham.map(r => r.stt).join(', ');
+  const nguoiChamStr = danhSachNguoiCham.map(r => r.name + ' (' + r.lop + ')').join('; ');
+  const lopNguoiChamStr = Array.from(new Set(danhSachNguoiCham.map(r => r.lop))).join(', ');
 
   const payload = {
     khoi: currentKhoi,
     lop: lopTG,
-    lopNguoiCham: lopNC,
+    lopNguoiCham: lopNguoiChamStr,
     sttTacGia: sttTG,
     tacGia: tenTG,
-    sttNguoiCham: sttNC,
-    nguoiCham: tenNC + ' (' + lopNC + ')',
+    sttNguoiCham: sttNguoiChamStr,
+    nguoiCham: nguoiChamStr,
+    danhSachNguoiCham: danhSachNguoiCham,
     scores: scores,
     diemNhom1: diemNhom1,
     diemNhom2: diemNhom2,
@@ -2638,6 +2804,13 @@ function hienThiXacNhan(data, isMock) {
   const now = new Date();
   const timeStr = now.toLocaleDateString('vi-VN') + ' ' + now.toLocaleTimeString('vi-VN');
 
+  let reviewersHtml = '';
+  if (data.danhSachNguoiCham && data.danhSachNguoiCham.length > 0) {
+    reviewersHtml = data.danhSachNguoiCham.map(r => 'STT ' + String(r.stt).padStart(2, '0') + ' – ' + r.name + ' (' + r.lop + ')').join('<br>');
+  } else {
+    reviewersHtml = 'STT ' + data.sttNguoiCham + ' – ' + data.nguoiCham;
+  }
+
   const receiptHtml = 
     '<div class="receipt-row">' +
       '<span class="label">Thời gian ghi nhận:</span>' +
@@ -2651,9 +2824,9 @@ function hienThiXacNhan(data, isMock) {
       '<span class="label">Tác giả bài viết:</span>' +
       '<span class="value">Lớp ' + data.lop + ' – STT ' + String(data.sttTacGia).padStart(2, '0') + ' – ' + data.tacGia + '</span>' +
     '</div>' +
-    '<div class="receipt-row">' +
-      '<span class="label">Bạn đánh giá chéo:</span>' +
-      '<span class="value">STT ' + String(data.sttNguoiCham).padStart(2, '0') + ' – ' + data.nguoiCham + '</span>' +
+    '<div class="receipt-row" style="align-items:flex-start;">' +
+      '<span class="label">Bạn đánh giá chéo (' + (data.danhSachNguoiCham ? data.danhSachNguoiCham.length : 1) + ' bạn):</span>' +
+      '<span class="value" style="line-height:1.5;">' + reviewersHtml + '</span>' +
     '</div>' +
     '<div class="receipt-row">' +
       '<span class="label">Điểm Nhóm 1 (Cấu trúc bài):</span>' +
