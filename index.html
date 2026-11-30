@@ -170,12 +170,49 @@
     @media (max-width: 620px) {
       .grid-2 {
         grid-template-columns: 1fr;
-        gap: 10px;
+        gap: 12px;
       }
     }
 
+    .subcard-role {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .subcard-title {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .role-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .role-author {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .role-reviewer {
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
     }
 
     label {
@@ -193,10 +230,10 @@
 
     select, textarea, input[type="text"] {
       width: 100%;
-      padding: 11px 14px;
+      padding: 11px 12px;
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       background-color: #ffffff;
       color: var(--text-main);
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -206,6 +243,18 @@
       outline: none;
       border-color: var(--border-focus);
       box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+
+    optgroup {
+      font-weight: 700;
+      color: var(--primary);
+      background: #f1f5f9;
+    }
+
+    optgroup option {
+      font-weight: normal;
+      color: var(--text-main);
+      background: #ffffff;
     }
 
     textarea {
@@ -543,7 +592,7 @@
   <section class="card">
     <div class="card-title">
       <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-      1. Thông tin bài viết & Người đánh giá
+      1. Thông tin bài viết & Người đánh giá (Đánh giá chéo giữa các lớp)
     </div>
 
     <div class="grade-selector">
@@ -561,33 +610,52 @@
     </div>
 
     <div id="loading-status" class="alert alert-info">
-      Đang tải danh sách học sinh từ hệ thống Google Sheets...
+      Đang kết nối danh sách học sinh từ hệ thống Google Sheets...
     </div>
 
-    <div class="form-group">
-      <label for="select-lop">Chọn Lớp học: <span class="req">*</span></label>
-      <select id="select-lop" onchange="capNhatDanhSachHS()">
-        <option value="">-- Chọn lớp học --</option>
-      </select>
-    </div>
-
+    <!-- KHU VỰC CHỌN TÁC GIẢ VÀ NGƯỜI CHẤM CHÉO LỚP -->
     <div class="grid-2">
-      <div class="form-group">
-        <label for="select-tacgia">Tác giả bài viết (Bạn được chấm): <span class="req">*</span></label>
-        <select id="select-tacgia" onchange="kiemTraTrungTen()">
-          <option value="">-- Chọn STT & Tác giả bài viết --</option>
-        </select>
+      <!-- CỘT 1: BÀI VIẾT ĐƯỢC CHẤM (TÁC GIẢ) -->
+      <div class="subcard-role">
+        <div class="subcard-title">
+          <span class="role-badge role-author">1. Bài viết được chấm</span>
+        </div>
+        <div class="form-group">
+          <label for="select-lop-tacgia">Lớp của bài viết: <span class="req">*</span></label>
+          <select id="select-lop-tacgia" onchange="capNhatDanhSachTacGia()">
+            <option value="">-- Chọn lớp tác giả --</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="select-tacgia">Tác giả bài viết: <span class="req">*</span></label>
+          <select id="select-tacgia" onchange="kiemTraTrungTen()">
+            <option value="">-- Chọn STT & Tác giả --</option>
+          </select>
+        </div>
       </div>
-      <div class="form-group">
-        <label for="select-nguoicham">Bạn đánh giá chéo (Người chấm): <span class="req">*</span></label>
-        <select id="select-nguoicham" onchange="kiemTraTrungTen()">
-          <option value="">-- Chọn STT & Tên của bạn --</option>
-        </select>
+
+      <!-- CỘT 2: BẠN ĐÁNH GIÁ CHÉO (NGƯỜI CHẤM) -->
+      <div class="subcard-role">
+        <div class="subcard-title">
+          <span class="role-badge role-reviewer">2. Bạn đánh giá chéo</span>
+        </div>
+        <div class="form-group">
+          <label for="select-lop-nguoicham">Lọc theo lớp của bạn:</label>
+          <select id="select-lop-nguoicham" onchange="capNhatDanhSachNguoiCham()">
+            <option value="ALL">-- Tất cả các lớp trong khối --</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="select-nguoicham">Tên của bạn (Người chấm): <span class="req">*</span></label>
+          <select id="select-nguoicham" onchange="kiemTraTrungTen()">
+            <option value="">-- Chọn STT & Tên của bạn --</option>
+          </select>
+        </div>
       </div>
     </div>
 
-    <div id="warn-trung" class="alert alert-warn" style="display:none;">
-      <strong>Lưu ý:</strong> Tác giả bài viết và Bạn đánh giá chéo không được trùng tên nhau. Hãy chọn đúng tên bạn được phân công đánh giá!
+    <div id="warn-trung" class="alert alert-warn" style="display:none; margin-top:14px;">
+      <strong>Lưu ý:</strong> Tác giả bài viết và Bạn đánh giá chéo không được là cùng một học sinh!
     </div>
   </section>
 
@@ -2278,7 +2346,7 @@ function taiDanhSachHocSinh() {
   if (!SCRIPT_URL || SCRIPT_URL.includes("DAN_LINK_WEB_APP") || !SCRIPT_URL.startsWith("http")) {
     statusEl.className = "alert alert-info";
     statusEl.innerHTML = "Đang sử dụng danh sách 6 lớp học từ sổ điểm năm học 2026-2027.";
-    doDuLieuLop();
+    khoiTaoSelectors();
     return;
   }
 
@@ -2292,43 +2360,78 @@ function taiDanhSachHocSinh() {
         statusEl.className = "alert alert-info";
         statusEl.innerHTML = "Hệ thống đang sử dụng danh sách 288 học sinh từ 6 lớp đã đồng bộ.";
       }
-      doDuLieuLop();
+      khoiTaoSelectors();
     })
     .catch(err => {
       statusEl.className = "alert alert-info";
       statusEl.innerHTML = "Đang sử dụng danh sách học sinh đã đồng bộ từ sổ điểm.";
-      doDuLieuLop();
+      khoiTaoSelectors();
     });
 }
 
-function doDuLieuLop() {
-  const selLop = document.getElementById('select-lop');
-  selLop.innerHTML = '<option value="">-- Chọn lớp học --</option>';
+function khoiTaoSelectors() {
+  const selLopTG = document.getElementById('select-lop-tacgia');
+  const selLopNC = document.getElementById('select-lop-nguoicham');
+
+  selLopTG.innerHTML = '<option value="">-- Chọn lớp tác giả --</option>';
+  selLopNC.innerHTML = '<option value="ALL">-- Tất cả các lớp trong khối --</option>';
 
   const filteredClasses = Object.keys(danhSachLopHS).filter(lop => lop.startsWith(currentKhoi)).sort();
 
   filteredClasses.forEach(lop => {
-    selLop.innerHTML += '<option value="' + lop + '">' + lop + '</option>';
+    selLopTG.innerHTML += '<option value="' + lop + '">Lớp ' + lop + '</option>';
+    selLopNC.innerHTML += '<option value="' + lop + '">Lớp ' + lop + '</option>';
   });
 
-  capNhatDanhSachHS();
+  capNhatDanhSachTacGia();
+  capNhatDanhSachNguoiCham();
 }
 
-function capNhatDanhSachHS() {
-  const lop = document.getElementById('select-lop').value;
+function capNhatDanhSachTacGia() {
+  const lop = document.getElementById('select-lop-tacgia').value;
   const selTacGia = document.getElementById('select-tacgia');
-  const selNguoiCham = document.getElementById('select-nguoicham');
 
   selTacGia.innerHTML = '<option value="">-- Chọn STT & Tác giả bài viết --</option>';
-  selNguoiCham.innerHTML = '<option value="">-- Chọn STT & Tên của bạn --</option>';
 
   if (lop && danhSachLopHS[lop]) {
     danhSachLopHS[lop].forEach(hs => {
       const sttFormatted = hs.stt ? String(hs.stt).padStart(2, '0') + '. ' : '';
       const label = sttFormatted + hs.name;
-      const val = hs.stt + '|' + hs.name;
-
+      const val = lop + '|' + hs.stt + '|' + hs.name;
       selTacGia.innerHTML += '<option value="' + val + '">' + label + '</option>';
+    });
+  }
+
+  kiemTraTrungTen();
+}
+
+function capNhatDanhSachNguoiCham() {
+  const lopLoc = document.getElementById('select-lop-nguoicham').value;
+  const selNguoiCham = document.getElementById('select-nguoicham');
+
+  selNguoiCham.innerHTML = '<option value="">-- Chọn STT & Tên của bạn --</option>';
+
+  const filteredClasses = Object.keys(danhSachLopHS).filter(lop => lop.startsWith(currentKhoi)).sort();
+
+  if (lopLoc === 'ALL') {
+    filteredClasses.forEach(lop => {
+      let groupHtml = '<optgroup label="Lớp ' + lop + '">';
+      if (danhSachLopHS[lop]) {
+        danhSachLopHS[lop].forEach(hs => {
+          const sttFormatted = hs.stt ? String(hs.stt).padStart(2, '0') + '. ' : '';
+          const label = '[' + lop + '] ' + sttFormatted + hs.name;
+          const val = lop + '|' + hs.stt + '|' + hs.name;
+          groupHtml += '<option value="' + val + '">' + label + '</option>';
+        });
+      }
+      groupHtml += '</optgroup>';
+      selNguoiCham.innerHTML += groupHtml;
+    });
+  } else if (danhSachLopHS[lopLoc]) {
+    danhSachLopHS[lopLoc].forEach(hs => {
+      const sttFormatted = hs.stt ? String(hs.stt).padStart(2, '0') + '. ' : '';
+      const label = sttFormatted + hs.name;
+      const val = lopLoc + '|' + hs.stt + '|' + hs.name;
       selNguoiCham.innerHTML += '<option value="' + val + '">' + label + '</option>';
     });
   }
@@ -2337,11 +2440,11 @@ function capNhatDanhSachHS() {
 }
 
 function kiemTraTrungTen() {
-  const tg = document.getElementById('select-tacgia').value;
-  const nc = document.getElementById('select-nguoicham').value;
+  const rawTacGia = document.getElementById('select-tacgia').value;
+  const rawNguoiCham = document.getElementById('select-nguoicham').value;
   const warn = document.getElementById('warn-trung');
 
-  if (tg && nc && tg === nc) {
+  if (rawTacGia && rawNguoiCham && rawTacGia === rawNguoiCham) {
     warn.style.display = 'block';
   } else {
     warn.style.display = 'none';
@@ -2356,7 +2459,7 @@ function chonKhoi(khoi) {
   scores = {};
   tinhDiem();
   renderRubric(khoi);
-  doDuLieuLop();
+  khoiTaoSelectors();
 }
 
 function renderRubric(khoi) {
@@ -2446,7 +2549,6 @@ function tinhDiem() {
 }
 
 function guiKetQua() {
-  const lop = document.getElementById('select-lop').value;
   const rawTacGia = document.getElementById('select-tacgia').value;
   const rawNguoiCham = document.getElementById('select-nguoicham').value;
   const diemSang = document.getElementById('txt-diemsang').value.trim();
@@ -2454,13 +2556,13 @@ function guiKetQua() {
   const phanLamTotNhat = document.getElementById('txt-lamtot').value.trim();
   const baiHocRutRa = document.getElementById('txt-baihoc').value.trim();
 
-  if (!lop || !rawTacGia || !rawNguoiCham) {
-    alert("Vui lòng chọn đầy đủ: Lớp học, Tác giả bài viết và Bạn đánh giá chéo!");
+  if (!rawTacGia || !rawNguoiCham) {
+    alert("Vui lòng chọn đầy đủ: Tác giả bài viết và Bạn đánh giá chéo!");
     return;
   }
 
   if (rawTacGia === rawNguoiCham) {
-    alert("Tác giả bài viết và Bạn đánh giá chéo không được trùng nhau!");
+    alert("Tác giả bài viết và Bạn đánh giá chéo không được là cùng một học sinh!");
     return;
   }
 
@@ -2481,16 +2583,17 @@ function guiKetQua() {
     return;
   }
 
-  const [sttTacGia, tacGia] = rawTacGia.split('|');
-  const [sttNguoiCham, nguoiCham] = rawNguoiCham.split('|');
+  const [lopTG, sttTG, tenTG] = rawTacGia.split('|');
+  const [lopNC, sttNC, tenNC] = rawNguoiCham.split('|');
 
   const payload = {
     khoi: currentKhoi,
-    lop: lop,
-    sttTacGia: sttTacGia,
-    tacGia: tacGia,
-    sttNguoiCham: sttNguoiCham,
-    nguoiCham: nguoiCham,
+    lop: lopTG,
+    lopNguoiCham: lopNC,
+    sttTacGia: sttTG,
+    tacGia: tenTG,
+    sttNguoiCham: sttNC,
+    nguoiCham: tenNC + ' (' + lopNC + ')',
     scores: scores,
     diemNhom1: diemNhom1,
     diemNhom2: diemNhom2,
@@ -2541,12 +2644,12 @@ function hienThiXacNhan(data, isMock) {
       '<span class="value">' + timeStr + '</span>' +
     '</div>' +
     '<div class="receipt-row">' +
-      '<span class="label">Khối / Lớp:</span>' +
-      '<span class="value">Ngữ văn ' + data.khoi + ' – Lớp ' + data.lop + '</span>' +
+      '<span class="label">Khối học tập:</span>' +
+      '<span class="value">Ngữ văn ' + data.khoi + '</span>' +
     '</div>' +
     '<div class="receipt-row">' +
       '<span class="label">Tác giả bài viết:</span>' +
-      '<span class="value">STT ' + String(data.sttTacGia).padStart(2, '0') + ' – ' + data.tacGia + '</span>' +
+      '<span class="value">Lớp ' + data.lop + ' – STT ' + String(data.sttTacGia).padStart(2, '0') + ' – ' + data.tacGia + '</span>' +
     '</div>' +
     '<div class="receipt-row">' +
       '<span class="label">Bạn đánh giá chéo:</span>' +
